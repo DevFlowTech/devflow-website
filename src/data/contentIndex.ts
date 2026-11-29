@@ -3512,6 +3512,22 @@ export const siteContent: ContentEntry[] = [
     path: "/blog/custom-llm-workflow-automation-cost-breakdown",
     icon: "📝",
   },
+  {
+    id: "blog/custom-llm-workflow-automation-enterprise-guide-2026",
+    title: "Custom Llm Workflow Automation Enterprise Guide 2026: The 2026 Engineering Blueprint",
+    type: "blog",
+    summary: "A technical engineering blueprint for custom llm workflow automation enterprise guide 2026: architecture patterns, performance benchmarks, cost ROI, and production best practices.",
+    keywords: [
+      "Custom Llm Workflow Automation Enterprise Guide 2026",
+      "Custom Llm Workflow Automation Enterprise Guide 2026 guide",
+      "enterprise Custom Llm Workflow Automation Enterprise Guide 2026",
+      "custom software development",
+      "DevFlow technology",
+      "enterprise architecture"
+],
+    path: "/blog/custom-llm-workflow-automation-enterprise-guide-2026",
+    icon: "📝",
+  },
 ];
 
 /**
