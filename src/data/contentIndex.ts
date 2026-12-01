@@ -3544,6 +3544,22 @@ export const siteContent: ContentEntry[] = [
     path: "/blog/ai-agents-vs-chatbots-best-practices",
     icon: "📝",
   },
+  {
+    id: "blog/ai-agents-vs-chatbots-architecture-guide",
+    title: "Ai Agents Vs Chatbots Architecture Guide: In-Depth Technical & Cost Comparison (2026)",
+    type: "blog",
+    summary: "A technical engineering blueprint for ai agents vs chatbots architecture guide: architecture patterns, performance benchmarks, cost ROI, and production best practices.",
+    keywords: [
+      "Ai Agents Vs Chatbots Architecture Guide",
+      "Ai Agents Vs Chatbots Architecture Guide guide",
+      "enterprise Ai Agents Vs Chatbots Architecture Guide",
+      "custom software development",
+      "DevFlow technology",
+      "enterprise architecture"
+],
+    path: "/blog/ai-agents-vs-chatbots-architecture-guide",
+    icon: "📝",
+  },
 ];
 
 /**
