@@ -3576,6 +3576,22 @@ export const siteContent: ContentEntry[] = [
     path: "/blog/ai-agents-vs-chatbots-implementation-steps",
     icon: "📝",
   },
+  {
+    id: "blog/ai-agents-vs-chatbots-comparison",
+    title: "Ai Agents Vs Chatbots Comparison: In-Depth Technical & Cost Comparison (2026)",
+    type: "blog",
+    summary: "A technical engineering blueprint for ai agents vs chatbots comparison: architecture patterns, performance benchmarks, cost ROI, and production best practices.",
+    keywords: [
+      "Ai Agents Vs Chatbots Comparison",
+      "Ai Agents Vs Chatbots Comparison guide",
+      "enterprise Ai Agents Vs Chatbots Comparison",
+      "custom software development",
+      "DevFlow technology",
+      "enterprise architecture"
+],
+    path: "/blog/ai-agents-vs-chatbots-comparison",
+    icon: "📝",
+  },
 ];
 
 /**
