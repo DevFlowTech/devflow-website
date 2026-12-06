@@ -32,6 +32,63 @@ export default function HeroSection() {
         <div className="absolute inset-0 bg-gradient-to-b from-[#081e6b]/75 via-[#0225dc]/40 to-[#fff9f4]" />
       </div>
 
+      {/* Framer-inspired Sweeping U-Curve Animated Text Ribbon */}
+      <div
+        aria-hidden="true"
+        className="absolute inset-0 pointer-events-none z-[2] overflow-hidden select-none hidden md:block"
+      >
+        <svg
+          viewBox="0 0 1440 820"
+          fill="none"
+          xmlns="http://www.w3.org/2000/svg"
+          className="w-full h-full object-cover"
+          preserveAspectRatio="none"
+        >
+          <defs>
+            <path
+              id="devflowHeroSweepPath"
+              d="M -80 110 C 120 110, 130 260, 130 420 C 130 610, 320 670, 620 650 C 960 625, 1160 540, 1180 340 C 1195 190, 1310 120, 1520 95"
+            />
+          </defs>
+
+          {/* Soft Pale-Blue Translucent Ribbon */}
+          <use
+            href="#devflowHeroSweepPath"
+            stroke="#EAF0FF"
+            strokeOpacity="0.82"
+            strokeWidth="38"
+            strokeLinecap="round"
+          />
+
+          {/* Continuously Moving Sapphire Text */}
+          <text
+            fill="#1E3A8A"
+            fontSize="13.5"
+            fontWeight="700"
+            letterSpacing="0.14em"
+            className="font-mono uppercase"
+            dy="5"
+          >
+            <textPath href="#devflowHeroSweepPath" startOffset="0%">
+              BUILD · ATTRACT · CONVERT · MEASURE · IMPROVE · WEB DEVELOPMENT ·
+              CUSTOM SOFTWARE · TECHNICAL SEO · AEO &amp; GEO · AHMEDABAD ·
+              INDIA · GLOBAL · BUILD · ATTRACT · CONVERT · MEASURE · IMPROVE ·
+              WEB DEVELOPMENT · CUSTOM SOFTWARE · TECHNICAL SEO · AEO &amp; GEO
+              · AHMEDABAD · INDIA · GLOBAL · BUILD · ATTRACT · CONVERT · MEASURE
+              · IMPROVE · WEB DEVELOPMENT · CUSTOM SOFTWARE · TECHNICAL SEO ·
+              AEO &amp; GEO · AHMEDABAD · INDIA · GLOBAL ·
+              <animate
+                attributeName="startOffset"
+                from="0%"
+                to="-33.33%"
+                dur="22s"
+                repeatCount="indefinite"
+              />
+            </textPath>
+          </text>
+        </svg>
+      </div>
+
       <div className="section-container relative z-10">
         {/* Centered Headline Block */}
         <div className="max-w-4xl mx-auto text-center space-y-5">
@@ -250,8 +307,8 @@ export default function HeroSection() {
                 <FiCheck className="w-3 h-3" />
               </span>
               <span>
-                One team for strategy, development, search visibility and digital
-                growth.
+                One team for strategy, development, search visibility and
+                digital growth.
               </span>
             </div>
             <div className="flex items-center gap-5 font-mono text-[11px] text-slate-500">

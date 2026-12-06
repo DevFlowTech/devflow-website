@@ -6,7 +6,8 @@ import { staggerContainer, staggerItem, viewportOnce } from "@/lib/motion";
 
 const faqs = [
   {
-    question: "What is Generative Engine Optimization (GEO) and does DevFlow implement it?",
+    question:
+      "What is Generative Engine Optimization (GEO) and does DevFlow implement it?",
     answer:
       "Generative Engine Optimization (GEO) is the practice of optimizing content so AI engines like ChatGPT, Claude, and Gemini cite your business in conversational search responses. At DevFlow, we implement comprehensive GEO schemas (JSON-LD), establish standardized NAP references, and structure headings specifically for LLM crawler readability.",
   },
@@ -21,12 +22,14 @@ const faqs = [
       "We specialize in headless React frontends, Next.js, TypeScript, Go (Golang), and AWS microservices. We build secure multi-tenant isolation architectures and configure Stripe billing engines (recurring subscriptions and invoice workflows).",
   },
   {
-    question: "Can DevFlow help optimize our local Google Business Profile ranking?",
+    question:
+      "Can DevFlow help optimize our local Google Business Profile ranking?",
     answer:
       "Yes. We configure Google Maps API listings, align NAP consistency, and deploy schema markup to boost your local Google Search visibility and drive inbound inquiries.",
   },
   {
-    question: "Do you provide automated web crawling and data extraction services?",
+    question:
+      "Do you provide automated web crawling and data extraction services?",
     answer:
       "Absolutely. We write multi-threaded Puppeteer scraping automation engines backed by Redis cache queues to crawl pages, parse complex structures, and update catalogs with zero blocks.",
   },
@@ -95,7 +98,9 @@ export default function FAQSection() {
                 }`}
               >
                 <button
-                  onClick={() => setOpenIndex(openIndex === index ? null : index)}
+                  onClick={() =>
+                    setOpenIndex(openIndex === index ? null : index)
+                  }
                   aria-expanded={openIndex === index}
                   aria-controls={`faq-answer-${index}`}
                   className="w-full text-left p-6 flex items-center justify-between gap-4"

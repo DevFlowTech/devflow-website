@@ -56,6 +56,12 @@ export default function sitemap(): MetadataRoute.Sitemap {
       priority: 0.7,
     },
     {
+      url: `${baseUrl}/markets/international`,
+      lastModified: LAST_CONTENT_UPDATE,
+      changeFrequency: "monthly" as const,
+      priority: 0.85,
+    },
+    {
       url: `${baseUrl}/resources/tools/seo-audit`,
       lastModified: LAST_SEO_REWRITE,
       changeFrequency: "weekly" as const,

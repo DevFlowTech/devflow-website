@@ -56,19 +56,19 @@
   /* Custom properties for dynamic theming - Brand Blue Light Mode */
   --accent-pulse: #0225dc;
   --accent-glow: rgba(2, 37, 220, 0.08);
-  --surface-primary: #fff9f4;
-  --surface-elevated: #fff2e8;
-  --surface-peach: #fff9f4;
-  --surface-peach-deep: #fde8d7;
-  --border-peach: #f9dcc4;
-  --surface-card: rgba(255, 255, 255, 0.85);
+  --surface-primary: #faf7f3;
+  --surface-elevated: #ffffff;
+  --surface-peach: #faf7f3;
+  --surface-peach-deep: #eae5de;
+  --border-peach: #eae5de;
+  --surface-card: rgba(255, 255, 255, 0.9);
   --border-subtle: rgba(0, 0, 0, 0.06);
   --border-accent: rgba(2, 37, 220, 0.08);
 
-  /* DevFlow Colors (Warm Peach White undertone + Sapphire) */
-  --devflow-black: #fff9f4;
-  --devflow-charcoal: #fff2e8;
-  --devflow-dark: #fff5ec;
+  /* DevFlow Colors (Warm Off-White #FAF7F3 + Sapphire #0225DC) */
+  --devflow-black: #faf7f3;
+  --devflow-charcoal: #ffffff;
+  --devflow-dark: #eaf0ff;
   --devflow-blue: #0225dc;
   --devflow-green: #0225dc;      /* Lime green matches to brand blue */
   --devflow-gold: #1e3a8a;       /* Mapped to deep royal blue for contrast */
