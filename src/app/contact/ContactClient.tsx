@@ -10,17 +10,15 @@ import {
   FiChevronRight,
   FiBriefcase,
   FiVideo,
-  FiMessageCircle,
-  FiBookOpen,
 } from "react-icons/fi";
 
 const services = [
-  { label: "AI Solutions", desc: "LLMs, RAG & Agents" },
-  { label: "Dedicated Team", desc: "Managed developers" },
-  { label: "ERP & Custom Software", desc: "Enterprise core systems" },
-  { label: "SaaS Development", desc: "Scalable web products" },
-  { label: "Enterprise SEO/AEO", desc: "AI Search optimization" },
-  { label: "Partnership & White Label", desc: "Agency engineering" },
+  { label: "Web & App Development", desc: "Fast websites & web apps" },
+  { label: "Custom Software / SaaS", desc: "Bespoke platforms & ERPs" },
+  { label: "SEO & AI Search (AEO/GEO)", desc: "Google + ChatGPT/Perplexity" },
+  { label: "Digital & Paid Marketing", desc: "PPC, ads & funnel growth" },
+  { label: "Build + Grow Package", desc: "Full product & marketing" },
+  { label: "AI Agents & Automation", desc: "Workflows, RAG & CRM sync" },
 ];
 
 const companySizes = [
@@ -30,10 +28,10 @@ const companySizes = [
 ];
 
 const budgets = [
-  { label: "₹5L - ₹15L", desc: "Small ERP / MVP Apps" },
-  { label: "₹15L - ₹30L", desc: "Medium Platform / AI Pipeline" },
-  { label: "₹30L - ₹60L", desc: "Enterprise Core ERP" },
-  { label: "₹60L+", desc: "Dedicated Team / Custom Scale" },
+  { label: "₹2L - ₹5L ($2.5k-$6k)", desc: "Website / SEO / Growth Sprint" },
+  { label: "₹5L - ₹15L ($6k-$18k)", desc: "Custom App / Full Build + Grow" },
+  { label: "₹15L - ₹30L ($18k-$36k)", desc: "SaaS / ERP / Multi-Channel" },
+  { label: "₹30L+ ($36k+)", desc: "Enterprise / Dedicated Team" },
 ];
 
 const timelines = [
@@ -187,43 +185,26 @@ function SuccessScreen({
       key="success"
       initial={{ opacity: 0, scale: 0.98 }}
       animate={{ opacity: 1, scale: 1 }}
-      className="p-8 md:p-12 rounded-2xl border border-devflow-green/20 bg-devflow-charcoal text-center"
+      className="p-8 md:p-12 rounded-2xl border border-slate-200 bg-slate-50 text-center"
     >
-      <div className="w-20 h-20 rounded-full bg-devflow-green/10 border border-devflow-green/20 flex items-center justify-center mx-auto mb-6">
-        <FiCheckCircle className="w-10 h-10 text-devflow-green" />
+      <div className="w-16 h-16 rounded-full bg-devflow-blue-50 border border-devflow-blue-200 flex items-center justify-center mx-auto mb-6">
+        <FiCheckCircle className="w-8 h-8 text-devflow-blue" />
       </div>
-      <h1 className="font-display text-2xl md:text-4xl font-medium text-white mb-4">
-        Your blueprint discovery is initialized.
+      <h1 className="font-display text-2xl md:text-4xl font-bold text-slate-900 mb-4">
+        Proposal request received.
       </h1>
-      <p className="text-devflow-gray-300 text-sm max-w-lg mx-auto leading-relaxed mb-8">
+      <p className="text-slate-600 text-sm sm:text-base max-w-lg mx-auto leading-relaxed mb-8">
         Thank you,{" "}
-        <span className="text-devflow-green font-medium">{name}</span>.
-        We&apos;ve received your requirements. A senior systems architect will
-        review your scope parameters and reach out via{" "}
-        <span className="text-devflow-green font-medium">{email}</span> within
-        24 hours to schedule your strategy session.
+        <span className="text-devflow-blue font-semibold">{name}</span>.
+        We&apos;ve received your project details and will reach out via{" "}
+        <span className="text-devflow-blue font-semibold">{email}</span> (or{" "}
+        {preferredChannel}) within 24 hours.
       </p>
-
-      {preferredChannel === "Calendly Link" && (
-        <div className="mb-8 p-6 bg-devflow-green/5 border border-devflow-green/10 rounded-xl max-w-md mx-auto">
-          <p className="text-xs text-white mb-3">
-            Preferred booking channel: Calendly
-          </p>
-          <a
-            href="https://calendly.com"
-            target="_blank"
-            rel="noopener noreferrer"
-            className="px-6 py-3 bg-devflow-green text-devflow-black rounded-lg text-xs font-semibold inline-flex items-center gap-2 hover:scale-105 transition-transform"
-          >
-            Directly Book Slots <FiChevronRight />
-          </a>
-        </div>
-      )}
 
       <div className="flex justify-center gap-4">
         <Link
           href="/"
-          className="px-6 py-3 bg-devflow-gray-600 text-white rounded-lg text-xs font-semibold hover:bg-devflow-gray-500 transition-colors"
+          className="px-6 py-3 bg-devflow-blue text-white rounded-xl text-sm font-semibold hover:bg-devflow-blue-700 transition-colors"
         >
           Back to Homepage
         </Link>
@@ -284,7 +265,7 @@ export default function ContactClient() {
     setIsSubmitting(true);
 
     try {
-      const response = await fetch("https://formspree.io/f/meeyqenk", {
+      const response = await fetch("/api/lead", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({
@@ -292,21 +273,19 @@ export default function ContactClient() {
           email,
           company,
           service: selectedService,
-          companySize: selectedSize,
           budget: selectedBudget,
           timeline: selectedTimeline,
-          channel: selectedChannel,
-          notes,
-          _subject: `Enterprise Discovery Inquiry from ${name} (${company || "No Company"})`,
-          _replyto: email,
+          message: `Company Size: ${selectedSize} | Preferred Channel: ${selectedChannel}${notes ? ` | Notes: ${notes}` : ""}`,
+          source: "Contact Proposal Form",
           ...(recaptchaToken ? { "g-recaptcha-response": recaptchaToken } : {}),
         }),
       });
 
+      const data = await response.json().catch(() => ({}));
       if (response.ok) {
         setIsSubmitted(true);
       } else {
-        setError("Network error. Please email info@devflow.co.in directly.");
+        setError(data.error || "Network error. Please email info@devflow.co.in directly.");
       }
     } catch {
       setError("Network error. Please email info@devflow.co.in directly.");

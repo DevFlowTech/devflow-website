@@ -52,33 +52,29 @@ export const viewport: Viewport = {
   width: "device-width",
   initialScale: 1,
   maximumScale: 5,
-  themeColor: "#0a0a0a",
+  themeColor: "#ffffff",
 };
 
 export const metadata: Metadata = {
   // Basic metadata
   title: {
-    default: "DevFlow Technology | Custom Software Company India",
-    template: "%s | DevFlow Technology",
+    default: "DevFlow | Development & Digital Growth Agency",
+    template: "%s | DevFlow",
   },
   description:
-    "DevFlow Technology is a premier custom software development company in India, building AI systems, ERP solutions, and SaaS products.",
-  // ponytail: Google ignores meta keywords since 2009. Only a handful kept
-  // for Bing (minor) and schema-readers. Ceiling: remove entirely if Bing
-  // traffic is negligible per Search Console.
+    "DevFlow is a development-led digital growth agency. We build high-performing websites, custom software, and SaaS—paired with SEO, AEO/GEO, and performance marketing.",
   keywords: [
-    "software development company Ahmedabad",
-    "custom software development company India",
-    "AI development company Ahmedabad",
-    "ERP software development India",
-    "SaaS development company Gujarat",
-    "web development company Ahmedabad",
-    "mobile app development Ahmedabad",
-    "IT company Ahmedabad",
+    "web development and digital marketing agency",
+    "custom software development company",
+    "full service digital agency",
+    "SEO and AI search optimization",
+    "generative engine optimization",
+    "answer engine optimization",
+    "SaaS development company",
+    "performance marketing agency",
     "DevFlow Technology",
-    "Prince Gajjar DevFlow",
-    "offshore software development India",
-    "hire developers India",
+    "digital marketing agency Ahmedabad",
+    "web development company India",
   ],
 
   // Authorship
@@ -119,18 +115,17 @@ export const metadata: Metadata = {
     type: "website",
     locale: "en_IN",
     url: siteUrl,
-    siteName: "DevFlow Technology",
-    title:
-      "DevFlow Technology | AI Agency & Web Development Company Ahmedabad, Gujarat",
+    siteName: "DevFlow",
+    title: "DevFlow | Development & Digital Growth Agency",
     description:
-      "Leading AI agency & IT company in Ahmedabad, Gujarat. We build AI solutions, enterprise ERP systems, custom web apps, mobile applications & cloud services. Also offering SEO, PPC & digital marketing. Your trusted tech partner for digital transformation across Gujarat (Ahmedabad, Gandhinagar, Surat, Vadodara, Rajkot).",
+      "We build high-performing websites, custom software, and SaaS—then grow them with technical SEO, AI search visibility (AEO/GEO), and performance marketing.",
     images: [
       {
         url: `${siteUrl}/og-image.jpg`,
         width: 1200,
         height: 630,
-        alt: "DevFlow Technology - AI Agency & Web Development Company Ahmedabad, Gujarat",
-        type: "image/jpeg", // fixed: was image/png but file is .jpg
+        alt: "DevFlow — Development & Digital Growth Agency",
+        type: "image/jpeg",
       },
     ],
   },
@@ -140,13 +135,12 @@ export const metadata: Metadata = {
     card: "summary_large_image",
     site: "@devflowtechnology",
     creator: "@devflowtechnology",
-    title:
-      "DevFlow Technology | AI Agency & Web Development Company Ahmedabad, Gujarat",
+    title: "DevFlow | Development & Digital Growth Agency",
     description:
-      "Leading AI agency & IT company in Ahmedabad, Gujarat. We build AI solutions, ERP systems, web apps, mobile apps & cloud services. Transform your business with DevFlow.",
+      "We build high-performing websites, custom software, and SaaS—then grow them with SEO, AEO/GEO, and performance marketing.",
     images: {
       url: `${siteUrl}/og-image.jpg`,
-      alt: "DevFlow Technology - AI Agency & Web Development Company Ahmedabad, Gujarat",
+      alt: "DevFlow — Development & Digital Growth Agency",
     },
   },
 
@@ -183,11 +177,11 @@ export const metadata: Metadata = {
 
   // Other metadata
   other: {
-    "msapplication-TileColor": "#0a0a0a",
+    "msapplication-TileColor": "#ffffff",
     "msapplication-config": "/browserconfig.xml",
     "mobile-web-app-capable": "yes",
     "apple-mobile-web-app-capable": "yes",
-    "apple-mobile-web-app-status-bar-style": "black-translucent",
+    "apple-mobile-web-app-status-bar-style": "default",
     "apple-mobile-web-app-title": "DevFlow",
   },
 };

@@ -1,205 +1,262 @@
 "use client";
 
-import dynamic from "next/dynamic";
 import Link from "next/link";
 import Image from "next/image";
-import { useRef, useState, useEffect, useCallback } from "react";
-import MagneticButton from "@/components/ui/MagneticButton";
-import GooglePreferredSource from "@/components/ui/GooglePreferredSource";
-
-// Dynamically import the mockup (heavy visual component) and background effects
-const HeroMockup = dynamic(() => import("@/components/ui/HeroMockup"), {
-  ssr: false,
-});
-
-const AnimatedGradientBackground = dynamic(
-  () => import("@/components/ui/AnimatedGradientBackground"),
-  { ssr: false },
-);
-const InteractiveGrid = dynamic(
-  () => import("@/components/ui/InteractiveGrid"),
-  { ssr: false },
-);
-const BackgroundBeams = dynamic(
-  () =>
-    import("@/components/ui/BackgroundBeams").then((mod) => ({
-      default: mod.BackgroundBeams,
-    })),
-  { ssr: false },
-);
-const FloatingParticles = dynamic(
-  () => import("@/components/ui/FloatingParticles"),
-  { ssr: false },
-);
+import {
+  FiArrowRight,
+  FiArrowUpRight,
+  FiCode,
+  FiSearch,
+  FiTrendingUp,
+  FiLayers,
+  FiCheck,
+} from "react-icons/fi";
 
 export default function HeroSection() {
-  const containerRef = useRef<HTMLDivElement>(null);
-  const [scrollProgress, setScrollProgress] = useState(0);
-  const [prefersReduced, setPrefersReduced] = useState(false);
-
-  useEffect(() => {
-    const mediaQuery = window.matchMedia("(prefers-reduced-motion: reduce)");
-    const t = setTimeout(() => setPrefersReduced(mediaQuery.matches), 0);
-
-    const listener = (event: MediaQueryListEvent) => {
-      setPrefersReduced(event.matches);
-    };
-    mediaQuery.addEventListener("change", listener);
-    return () => {
-      clearTimeout(t);
-      mediaQuery.removeEventListener("change", listener);
-    };
-  }, []);
-
-  // RAF-throttled scroll listener for parallax (replaces framer-motion useScroll)
-  const rafRef = useRef<ReturnType<typeof requestAnimationFrame> | null>(null);
-  const handleScroll = useCallback(() => {
-    if (rafRef.current !== null || prefersReduced) return;
-    rafRef.current = requestAnimationFrame(() => {
-      rafRef.current = null;
-      if (!containerRef.current) return;
-      const rect = containerRef.current.getBoundingClientRect();
-      const windowHeight = window.innerHeight;
-      // For a hero section at the top, we track how far it has scrolled up out of view
-      const progress = Math.max(0, Math.min(1, -rect.top / windowHeight));
-      setScrollProgress(progress);
-    });
-  }, [prefersReduced]);
-
-  useEffect(() => {
-    if (prefersReduced) return;
-    window.addEventListener("scroll", handleScroll, { passive: true });
-    handleScroll();
-    return () => {
-      window.removeEventListener("scroll", handleScroll);
-      if (rafRef.current !== null) cancelAnimationFrame(rafRef.current);
-    };
-  }, [handleScroll, prefersReduced]);
-
-  // Calculate parallax values using CSS custom properties
-  const bgY = prefersReduced ? 0 : scrollProgress * 25;
-  const textOffset = prefersReduced ? 0 : scrollProgress * -50;
-  const mockupOffset = prefersReduced ? 0 : scrollProgress * -40;
-  const mockupScale = prefersReduced ? 1 : 1 + scrollProgress * 0.02;
-  const textOpacity = prefersReduced
-    ? 1
-    : Math.max(0, 1 - scrollProgress / 0.75);
-
   return (
     <section
-      ref={containerRef}
       id="hero"
-      className="relative min-h-screen flex items-center bg-devflow-black pt-32 pb-20 overflow-hidden"
+      className="relative bg-devflow-peach pt-28 pb-12 lg:pt-36 lg:pb-16 overflow-hidden"
     >
-      {/* Animated Background layers (lazy loaded) */}
-      <AnimatedGradientBackground />
-      <BackgroundBeams className="opacity-30" />
-      <InteractiveGrid />
-
-      {/* Radial glow and shadow gradients */}
-      <div className="absolute inset-0 bg-[radial-gradient(circle_at_20%_35%,rgba(2,37,220,0.04),transparent_40%)]" />
-
-      {/* City background with CSS parallax */}
-      <div
-        className="absolute inset-0 opacity-[0.25] pointer-events-none z-0 will-change-transform"
-        style={{ transform: `translateY(${bgY}%)` }}
-      >
+      {/* Full-bleed atmospheric Sapphire Sky Backdrop */}
+      <div className="absolute inset-x-0 top-0 h-[84%] pointer-events-none overflow-hidden">
         <Image
-          src="/hero-bg-city.jpg"
-          alt="DevFlow City Skyline Background"
-          width={1920}
-          height={1080}
+          src="/images/hero-sky-bg.jpg"
+          alt=""
+          fill
           priority
-          quality={75}
-          sizes="(max-width: 768px) 768px, 100vw"
-          className="object-cover w-full h-full"
+          sizes="100vw"
+          className="object-cover object-top"
         />
+        {/* High-contrast sapphire scrim for razor-sharp white hero typography */}
+        <div className="absolute inset-0 bg-gradient-to-b from-[#081e6b]/75 via-[#0225dc]/40 to-[#fff9f4]" />
       </div>
 
-      {/* Falling green snow particles sprinkling overlay */}
-      <FloatingParticles count={50} mode="snow" />
+      <div className="section-container relative z-10">
+        {/* Centered Headline Block */}
+        <div className="max-w-4xl mx-auto text-center space-y-5">
+          <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-white/15 backdrop-blur-md border border-white/30 text-white text-[11px] font-mono font-semibold tracking-wider uppercase">
+            <span
+              className="w-1.5 h-1.5 rounded-full bg-white"
+              aria-hidden="true"
+            />
+            Ahmedabad, India · Development &amp; Digital Growth
+          </div>
 
-      <div className="section-container relative z-10 w-full">
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-center">
-          {/* Left Column: Asymmetrical typography layout */}
-          <div
-            className="lg:col-span-7 hero-content-fade"
-            style={{
-              opacity: textOpacity,
-              transform: `translateY(${textOffset}px)`,
-            }}
-          >
-            <div className="hero-stagger space-y-8">
-              {/* Monospaced indicator */}
-              <div className="inline-flex items-center gap-2 px-4 py-2 rounded-lg border border-devflow-blue/20 bg-white/90 shadow-sm text-xs font-mono tracking-wider text-slate-800">
-                <span className="w-1.5 h-1.5 rounded-full bg-devflow-blue animate-breathing-glow" aria-hidden="true" />
-                [ AI + Custom Software Engineering ]
+          <h1 className="font-display text-3xl sm:text-5xl lg:text-[3.5rem] font-bold tracking-tight text-white leading-[1.1] drop-shadow-[0_4px_24px_rgba(8,30,107,0.35)]">
+            Digital Marketing &amp; Web Development Agency in Ahmedabad Helping
+            Businesses Grow.
+          </h1>
+
+          <p className="text-base sm:text-lg text-white/95 max-w-2xl mx-auto leading-relaxed drop-shadow-[0_1px_8px_rgba(8,30,107,0.25)]">
+            DevFlow is a digital marketing and web development agency in
+            Ahmedabad helping businesses build a stronger online presence. From
+            high-performing websites and custom software to SEO, AI search
+            optimization and digital marketing, we bring technology and growth
+            together under one team.
+          </p>
+
+          <div className="flex flex-col sm:flex-row items-center justify-center gap-3 pt-2">
+            <Link
+              href="/contact"
+              className="inline-flex items-center justify-center gap-2 rounded-full bg-slate-900 text-white px-7 py-3.5 text-sm font-semibold shadow-lg hover:bg-slate-800 transition-colors w-full sm:w-auto"
+            >
+              Discuss Your Project
+              <FiArrowRight className="w-4 h-4" />
+            </Link>
+            <Link
+              href="/work"
+              className="inline-flex items-center justify-center gap-2 rounded-full bg-white/95 text-slate-900 px-7 py-3.5 text-sm font-semibold shadow-md hover:bg-white transition-colors w-full sm:w-auto"
+            >
+              Explore Our Work
+              <FiArrowUpRight className="w-4 h-4" />
+            </Link>
+          </div>
+        </div>
+
+        {/* Centered 9:16 Device Showcase + Floating Capability Cards */}
+        <div className="relative max-w-5xl mx-auto mt-12 lg:mt-14 pt-2">
+          <div className="relative flex flex-col md:flex-row items-center justify-center gap-6 md:gap-5">
+            {/* Floating Left Card */}
+            <div className="hidden md:block w-60 rounded-2xl bg-white/95 backdrop-blur-md border border-slate-200/90 shadow-[0_20px_50px_-12px_rgba(15,23,42,0.16)] p-4 md:mt-16 z-20">
+              <div className="flex items-center justify-between mb-2">
+                <span className="text-[11px] font-mono font-semibold text-devflow-blue uppercase">
+                  01 · Build
+                </span>
+                <span className="w-6 h-6 rounded-lg bg-devflow-blue-50 text-devflow-blue flex items-center justify-center">
+                  <FiCode className="w-3.5 h-3.5" />
+                </span>
               </div>
-
-              {/* Serif Editorial Headline */}
-              <h1 className="font-display text-4xl md:text-6xl lg:text-[4.75rem] font-medium text-slate-900 leading-[1.1] tracking-tight">
-                AI-Powered Software Systems &{" "}
-                <br className="hidden md:inline" />
-                <span className="italic font-normal text-devflow-blue font-display">
-                  Custom Digital Infrastructure
-                </span>{" "}
-                <br className="hidden md:inline" />
-                built for high-growth enterprises.
-              </h1>
-
-              <p className="text-base md:text-lg text-slate-700 leading-relaxed font-light max-w-2xl">
-                We design and engineer custom software systems, AI agents, ERP
-                platforms, and cloud workflows for growing businesses that have
-                outgrown manual processes, disconnected tools, and rigid
-                off-the-shelf software.
+              <p className="font-display text-base font-bold text-slate-900">
+                100% IP Ownership
               </p>
+              <p className="text-xs text-slate-600 mt-1 leading-relaxed">
+                Fast Next.js websites, SaaS, ERP/CRM &amp; AI automation.
+              </p>
+            </div>
 
-              {/* CTA Actions */}
-              <div className="flex flex-col sm:flex-row items-start gap-4 pt-4">
-                <MagneticButton>
-                  <Link
-                    href="/contact"
-                    className="btn-primary min-w-[200px] group"
-                  >
-                    Discuss Your Project
-                    <svg
-                      className="w-5 h-5 transition-transform duration-300 group-hover:translate-x-1"
-                      fill="none"
-                      viewBox="0 0 24 24"
-                      stroke="currentColor"
-                      strokeWidth={2.5}
-                      aria-hidden="true"
-                    >
-                      <path
-                        strokeLinecap="round"
-                        strokeLinejoin="round"
-                        d="M17 8l4 4m0 0l-4 4m4-4H3"
-                      />
-                    </svg>
-                  </Link>
-                </MagneticButton>
+            {/* Center 9:16 Smartphone Frame (288 x 512 = exact 9:16) */}
+            <div className="w-[288px] h-[512px] shrink-0 rounded-[2.75rem] bg-slate-950 p-[10px] shadow-[0_32px_70px_-15px_rgba(15,23,42,0.34)] border border-slate-700/70 z-10">
+              <div className="rounded-[2.15rem] bg-white h-full overflow-hidden flex flex-col justify-between">
+                {/* Top Status Bar & Dynamic Island */}
+                <div>
+                  <div className="px-5 pt-3 pb-2.5 flex items-center justify-between text-[10px] font-mono text-slate-500 border-b border-slate-100">
+                    <span className="font-semibold text-slate-800">9:41</span>
+                    <div className="w-20 h-4 rounded-full bg-slate-950" />
+                    <span>5G</span>
+                  </div>
 
-                <MagneticButton>
-                  <Link
-                    href="/case-studies"
-                    className="btn-secondary min-w-[200px]"
-                  >
-                    View Case Studies
-                  </Link>
-                </MagneticButton>
+                  {/* App Header & Content */}
+                  <div className="p-4 space-y-3.5">
+                    <div className="flex items-center justify-between">
+                      <div className="flex items-center gap-2">
+                        <Image
+                          src="/logo.png"
+                          alt="DevFlow"
+                          width={26}
+                          height={26}
+                          className="w-6 h-6 object-contain"
+                        />
+                        <div>
+                          <p className="text-xs font-bold text-slate-900 leading-tight">
+                            DevFlow Studio
+                          </p>
+                          <p className="text-[10px] text-slate-500">
+                            Build + Grow Hub
+                          </p>
+                        </div>
+                      </div>
+                      <span className="text-[10px] font-mono px-2 py-0.5 rounded-full bg-devflow-blue-50 text-devflow-blue font-semibold">
+                        Live
+                      </span>
+                    </div>
+
+                    {/* Action Pills */}
+                    <div className="grid grid-cols-2 gap-2">
+                      <div className="rounded-full bg-devflow-blue text-white py-2 px-2.5 text-center text-[11px] font-semibold flex items-center justify-center gap-1">
+                        <FiLayers className="w-3 h-3" />
+                        Build
+                      </div>
+                      <div className="rounded-full bg-slate-100 text-slate-800 py-2 px-2.5 text-center text-[11px] font-semibold flex items-center justify-center gap-1">
+                        <FiTrendingUp className="w-3 h-3 text-devflow-blue" />
+                        Grow
+                      </div>
+                    </div>
+
+                    {/* Core Stack Card */}
+                    <div className="rounded-2xl bg-slate-50 border border-slate-200/80 p-3.5 space-y-2">
+                      <p className="text-[10px] font-mono text-slate-500 uppercase">
+                        Integrated Stack
+                      </p>
+                      <p className="font-display text-base font-bold text-slate-900">
+                        Code + Search + Ads
+                      </p>
+                      <div className="flex flex-wrap gap-1">
+                        <span className="text-[10px] px-2 py-0.5 rounded bg-white border border-slate-200 text-slate-700">
+                          Next.js
+                        </span>
+                        <span className="text-[10px] px-2 py-0.5 rounded bg-white border border-slate-200 text-slate-700">
+                          SEO / AEO
+                        </span>
+                        <span className="text-[10px] px-2 py-0.5 rounded bg-white border border-slate-200 text-slate-700">
+                          GEO
+                        </span>
+                        <span className="text-[10px] px-2 py-0.5 rounded bg-white border border-slate-200 text-slate-700">
+                          CRO
+                        </span>
+                      </div>
+                    </div>
+
+                    {/* Active Sprint Checklist */}
+                    <div className="rounded-2xl bg-devflow-blue-50/70 border border-devflow-blue-100 p-3 space-y-2">
+                      <p className="text-[10px] font-mono font-semibold text-devflow-blue uppercase">
+                        Active Sprint Deliverables
+                      </p>
+                      <div className="space-y-1.5 text-[11px] text-slate-700">
+                        <div className="flex items-center gap-2">
+                          <FiCheck className="w-3 h-3 text-devflow-blue shrink-0" />
+                          <span>SSR pages &amp; Core Web Vitals</span>
+                        </div>
+                        <div className="flex items-center gap-2">
+                          <FiCheck className="w-3 h-3 text-devflow-blue shrink-0" />
+                          <span>JSON-LD &amp; AI Search readiness</span>
+                        </div>
+                        <div className="flex items-center gap-2">
+                          <FiCheck className="w-3 h-3 text-devflow-blue shrink-0" />
+                          <span>Validated lead capture &amp; CRM</span>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+
+                {/* Bottom Founders & Home Bar */}
+                <div className="px-4 pb-2.5 pt-2 border-t border-slate-100 space-y-2.5">
+                  <div className="flex items-center justify-between">
+                    <div className="flex items-center gap-2">
+                      <div className="flex -space-x-2">
+                        <Image
+                          src="/prince.jpg"
+                          alt="Prince Gajjar"
+                          width={28}
+                          height={28}
+                          className="w-7 h-7 rounded-full object-cover border-2 border-white"
+                        />
+                        <Image
+                          src="/bhavin.jpg"
+                          alt="Bhavin Rajput"
+                          width={28}
+                          height={28}
+                          className="w-7 h-7 rounded-full object-cover border-2 border-white"
+                        />
+                      </div>
+                      <span className="text-[10px] text-slate-500">
+                        Founder-led
+                      </span>
+                    </div>
+                    <span className="text-[10px] font-semibold text-devflow-blue">
+                      24h SLA
+                    </span>
+                  </div>
+                  <div className="w-24 h-1 rounded-full bg-slate-300 mx-auto" />
+                </div>
               </div>
+            </div>
+
+            {/* Floating Right Card */}
+            <div className="hidden md:block w-60 rounded-2xl bg-white/95 backdrop-blur-md border border-slate-200/90 shadow-[0_20px_50px_-12px_rgba(15,23,42,0.16)] p-4 md:-mt-14 z-20">
+              <div className="flex items-center justify-between mb-2">
+                <span className="text-[11px] font-mono font-semibold text-devflow-blue uppercase">
+                  02 · Grow
+                </span>
+                <span className="w-6 h-6 rounded-lg bg-devflow-blue-50 text-devflow-blue flex items-center justify-center">
+                  <FiSearch className="w-3.5 h-3.5" />
+                </span>
+              </div>
+              <p className="font-display text-base font-bold text-slate-900">
+                SEO + AEO + GEO
+              </p>
+              <p className="text-xs text-slate-600 mt-1 leading-relaxed">
+                Built to rank in Google &amp; get cited by ChatGPT and
+                Perplexity.
+              </p>
             </div>
           </div>
 
-          {/* Right Column: Code/Deployment Mockup visual */}
-          <div
-            className="lg:col-span-5 w-full relative will-change-transform hero-mockup-entrance"
-            style={{
-              transform: `translateY(${mockupOffset}px) scale(${mockupScale})`,
-            }}
-          >
-            <div className="w-full min-h-[340px] md:min-h-[400px] flex items-center justify-center">
-              <HeroMockup />
+          {/* Bottom-left verified highlight */}
+          <div className="mt-8 flex flex-wrap items-center justify-center md:justify-between gap-4 text-xs text-slate-600 border-t border-slate-200/70 pt-5">
+            <div className="flex items-center gap-2 font-medium text-slate-800">
+              <span className="w-5 h-5 rounded-full bg-devflow-blue text-white flex items-center justify-center">
+                <FiCheck className="w-3 h-3" />
+              </span>
+              <span>
+                One team for strategy, development, search visibility and digital
+                growth.
+              </span>
+            </div>
+            <div className="flex items-center gap-5 font-mono text-[11px] text-slate-500">
+              <span>Ahmedabad · Gujarat · Global</span>
+              <span>Build + Grow</span>
             </div>
           </div>
         </div>

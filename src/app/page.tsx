@@ -3,21 +3,32 @@ import HomeClient from "./HomeClient";
 
 export const metadata: Metadata = {
   title: {
-    absolute: "AI & Custom Software Development Company | DevFlow Technology",
+    absolute:
+      "Digital Marketing & Web Development Agency in Ahmedabad | DevFlow",
   },
   description:
-    "DevFlow Technology builds AI-powered software systems, custom ERPs, SaaS platforms, and automated digital infrastructure for growing businesses and enterprises.",
+    "Looking for a digital marketing or web development agency in Ahmedabad? DevFlow builds websites, custom software and SEO strategies that help businesses grow.",
   keywords: [
-    "AI development company",
-    "custom software development company",
-    "AI agents development",
-    "enterprise software systems",
-    "custom ERP development",
-    "SaaS product development",
-    "DevFlow Technology"
+    "Digital marketing agency in Ahmedabad",
+    "Web development company in Ahmedabad",
+    "Marketing agency in Ahmedabad",
+    "Website development company in Ahmedabad",
+    "SEO company in Ahmedabad",
+    "SEO agency in Ahmedabad",
+    "Website design company in Ahmedabad",
+    "Digital marketing services in Ahmedabad",
+    "AEO and GEO services",
+    "DevFlow Technology",
   ],
   alternates: {
     canonical: "https://www.devflow.co.in",
+  },
+  openGraph: {
+    title: "Digital Marketing & Web Development Agency in Ahmedabad | DevFlow",
+    description:
+      "Looking for a digital marketing or web development agency in Ahmedabad? DevFlow builds websites, custom software and SEO strategies that help businesses grow.",
+    url: "https://www.devflow.co.in",
+    type: "website",
   },
 };
 

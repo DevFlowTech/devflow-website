@@ -75,10 +75,10 @@ export default function CustomCursor() {
   const [mounted, setMounted] = useState(false);
 
   useEffect(() => {
-    setMounted(true);
+    const mountTimer = setTimeout(() => setMounted(true), 0);
 
     const container = containerRef.current;
-    if (!container) return;
+    if (!container) return () => clearTimeout(mountTimer);
 
     let activeType: CursorType = "default";
     let isPressed = false;

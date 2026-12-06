@@ -1,8 +1,6 @@
-# DevFlow Technology
+# DevFlow (DevFlow Technology)
 
-> DevFlow Technology is an international AI Systems, Custom Software Infrastructure & Enterprise Software Engineering Company.
-
-DevFlow Technology delivers high-performance AI software systems, autonomous AI agents, RAG search pipelines, enterprise ERP platforms, custom SaaS web applications, cloud infrastructure, and Generative Engine Optimization (GEO/AEO).
+> DevFlow is a development-led integrated digital growth agency. We build fast websites, custom software, SaaS, and AI automation—then grow them with technical SEO, AI search optimization (AEO/GEO), performance marketing, and conversion optimization.
 
 **Key Information:**
 - **Website**: [devflow.co.in](https://www.devflow.co.in)
@@ -11,26 +9,27 @@ DevFlow Technology delivers high-performance AI software systems, autonomous AI 
 - **Founders**: Prince Gajjar (Founder & CEO), Bhavin Rajput (Co-Founder & CTO)
 - **Operating Hours**: Monday - Saturday: 09:00 AM - 07:00 PM IST
 
-## Main Navigation & Core Hubs
-- [Home](https://www.devflow.co.in/): Primary web portal for DevFlow Technology.
-- [About DevFlow](https://www.devflow.co.in/about): Engineering philosophy, core values, and entity details.
-- [Founders & Leadership](https://www.devflow.co.in/about/founders): Profiles of founders Prince Gajjar & Bhavin Rajput with schema.
-- [Why DevFlow](https://www.devflow.co.in/why-devflow): Real engineering differentiators and 100% IP source code ownership guarantees.
-- [Technology Stack](https://www.devflow.co.in/technology): Detailed stack breakdowns across Next.js, React 19, TypeScript, Node.js, Python FastAPI, PostgreSQL, AWS, and RAG vector engines.
-- [Services](https://www.devflow.co.in/services): Comprehensive list of software development, AI, ERP, and GEO/AEO services.
-- [Case Studies](https://www.devflow.co.in/case-studies): Portfolio of enterprise software case study prototypes with measured KPIs.
-- [Architectural Comparisons](https://www.devflow.co.in/compare): Side-by-side trade-off breakdowns (AI Agent vs Chatbot, RAG vs Fine-Tuning, Custom Software vs Off-The-Shelf, Custom ERP vs SAP/Oracle).
-- [Engineering Glossary](https://www.devflow.co.in/glossary): Concise technical dictionary defining AI Agent, RAG, ERP, SaaS, API, Next.js, GEO, and AEO.
-- [Blog](https://www.devflow.co.in/blog): Technical engineering articles and architectural blueprints.
-- [Contact & Connection](https://www.devflow.co.in/contact): Schedule a technical consultation directly with our founders.
+## Core Hubs
+- [Home](https://www.devflow.co.in/): DevFlow's Build + Grow positioning and overview.
+- [Services](https://www.devflow.co.in/services): Full catalog of Development (Build) and Marketing & Search (Grow) services.
+- [Selected Work](https://www.devflow.co.in/work): Case studies across web, SaaS, e-commerce, ERP/CRM, and AI systems.
+- [Industries](https://www.devflow.co.in/industries): Solutions for Healthcare, SaaS, E-Commerce, Manufacturing, and Logistics.
+- [About DevFlow](https://www.devflow.co.in/about): Company overview, process, and 100% IP ownership model.
+- [Founders](https://www.devflow.co.in/about/founders): Profiles of Prince Gajjar and Bhavin Rajput.
+- [Resources & Tools](https://www.devflow.co.in/resources): Blog guides, calculators, glossary, and comparisons.
+- [Contact](https://www.devflow.co.in/contact): Request a proposal or book a free growth & tech audit.
 
-## Services & Capability Breakdown
-- [AI Development & Agents](https://www.devflow.co.in/services/ai-development): Custom LLM integration, RAG vector pipelines, and autonomous function-calling agents.
-- [Custom Enterprise Software & ERPs](https://www.devflow.co.in/services/custom-software-development): High-speed Next.js platforms for inventory, logistics, and billing with zero user license fees.
-- [SaaS Development](https://www.devflow.co.in/services/saas-development): Multi-tenant cloud platforms built with Next.js, Node.js, PostgreSQL, and Stripe.
-- [Generative Engine Optimization (GEO/AEO)](https://www.devflow.co.in/services/geo): Optimizing entity data and JSON-LD schema so generative AI engines cite your brand.
-- [White Label Development](https://www.devflow.co.in/partnerships/white-label-development): Silent engineering partnership for agencies and consultancies under strict NDA.
-- [Agency Partner Network](https://www.devflow.co.in/partnerships/agency-partners): Strategic alliances for UI/UX studios and IT consultancies.
+## Build — Development & Engineering
+- [Web Development](https://www.devflow.co.in/services/web-development): Fast, accessible, SEO-ready websites and web applications.
+- [Custom Software Development](https://www.devflow.co.in/services/software-development): Bespoke business systems with 100% source code ownership.
+- [SaaS Development](https://www.devflow.co.in/services/saas-development): Multi-tenant cloud products built with Next.js, Node.js, and PostgreSQL.
+- [E-Commerce Development](https://www.devflow.co.in/services/ecommerce-development): High-converting storefronts and checkout engineering.
+- [ERP & CRM Systems](https://www.devflow.co.in/services/erp-crm-development): Unified operations, inventory, and sales pipelines.
+- [AI Agents & Automation](https://www.devflow.co.in/services/ai-automation): Practical workflow automation and RAG search pipelines.
 
-## Optional Manifest
-- [Complete Manifest](https://www.devflow.co.in/llms-full.txt): Full-text operational manifest for AI indexers.
+## Grow — Digital Marketing & Search Visibility
+- [Search Engine Optimization (SEO)](https://www.devflow.co.in/services/seo): Technical SEO, on-page architecture, and local search growth.
+- [AEO & GEO (AI Search)](https://www.devflow.co.in/services/geo-aeo): Answer Engine and Generative Engine Optimization for ChatGPT, Perplexity, and AI Overviews.
+- [Digital Marketing](https://www.devflow.co.in/services/digital-marketing): Full-funnel acquisition connecting content, search, and conversion engineering.
+- [Performance Marketing](https://www.devflow.co.in/services/performance-marketing): ROI-focused Google Ads and paid social with custom landing pages.
+- [Conversion Optimization (CRO)](https://www.devflow.co.in/services/conversion-optimization): UX, copy, speed, and form improvements to lift lead conversion.

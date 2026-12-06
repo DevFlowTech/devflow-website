@@ -29,9 +29,11 @@ export default function GooglePreferredSource({
   className = "",
 }: GooglePreferredSourceProps) {
   const [isAdded, setIsAdded] = useState(false);
+  const [mounted, setMounted] = useState(false);
   const fallbackUrl = "https://www.google.com/preferences/source?q=devflow.co.in";
 
   useEffect(() => {
+    const mountTimer = setTimeout(() => setMounted(true), 0);
     // Notify Google Preferred Sources SDK on SPA route change / mount
     if (typeof window !== "undefined") {
       const gWindow = window as unknown as {
@@ -50,6 +52,7 @@ export default function GooglePreferredSource({
         gWindow.PREFERRED_SOURCE.api.init();
       }
     }
+    return () => clearTimeout(mountTimer);
   }, []);
 
   const handleClick = (e: React.MouseEvent<HTMLAnchorElement | HTMLButtonElement>) => {
@@ -126,12 +129,15 @@ export default function GooglePreferredSource({
           aria-hidden="true"
         />
 
-        {/* Declarative mount hook for Google publisher.js if active */}
-        <span
-          {...{ "google-add-preferred-source-btn": "", "data-theme": theme }}
-          className="hidden"
-          aria-hidden="true"
-        />
+        {/* Declarative mount hook for Google publisher.js (client-only to prevent hydration mismatch) */}
+        {mounted && (
+          <span
+            {...{ "google-add-preferred-source-btn": "", "data-theme": theme }}
+            className="hidden"
+            aria-hidden="true"
+            suppressHydrationWarning
+          />
+        )}
       </a>
     );
   };

@@ -1,25 +1,26 @@
 # DevFlow Website — Deep-Scan Audit Report
+
 **Date:** 2026-08-08 · **Commit:** f05bf2d · **Audit method:** Audit.md (13 phases)
 
-**Core trust promise:** *The website accurately represents DevFlow's capabilities and every visitor lead that a user intentionally submits actually reaches the business.* Every phase below was read through that lens first.
+**Core trust promise:** _The website accurately represents DevFlow's capabilities and every visitor lead that a user intentionally submits actually reaches the business._ Every phase below was read through that lens first.
 
 ---
 
 ## 1. Executive Scorecard
 
-| Dimension | Score | Grade | Trend vs Prior Audit |
-|---|---|---|---|
-| Authentication & AuthZ | N/A | — | Baseline (no auth system) |
-| Tenant / Ownership Isolation | N/A | — | Baseline (no tenant model) |
-| Financial Logic Integrity | N/A | — | Baseline (no financial domain) |
-| Input Validation | 95 | A | Baseline |
-| API Security | 95 | A | Baseline |
-| Frontend Security | 78 | C | Baseline |
-| Database & Performance | 95 | A | Baseline |
-| Data Integrity & Audit | 67 | D | Baseline |
-| DevOps & Configuration | 84 | B | Baseline |
-| Dependencies | 95 | A | Baseline |
-| **OVERALL** | **87** | **B** | **Baseline** |
+| Dimension                    | Score  | Grade | Trend vs Prior Audit           |
+| ---------------------------- | ------ | ----- | ------------------------------ |
+| Authentication & AuthZ       | N/A    | —     | Baseline (no auth system)      |
+| Tenant / Ownership Isolation | N/A    | —     | Baseline (no tenant model)     |
+| Financial Logic Integrity    | N/A    | —     | Baseline (no financial domain) |
+| Input Validation             | 95     | A     | Baseline                       |
+| API Security                 | 95     | A     | Baseline                       |
+| Frontend Security            | 78     | C     | Baseline                       |
+| Database & Performance       | 95     | A     | Baseline                       |
+| Data Integrity & Audit       | 67     | D     | Baseline                       |
+| DevOps & Configuration       | 84     | B     | Baseline                       |
+| Dependencies                 | 95     | A     | Baseline                       |
+| **OVERALL**                  | **87** | **B** | **Baseline**                   |
 
 Scoring: Critical −25 · High −12 · Medium −5 · Low −2 (floor 0). Overall = mean of non-N/A dimensions, rounded.
 
@@ -51,6 +52,7 @@ No `.audit/history/*.json` existed before this run and no prior-fix list is deri
 ## 4. Findings
 
 ### F1 — HIGH · Chatbot lead-capture form fakes submission; leads are silently lost
+
 - **Category:** Business Logic / Data Integrity
 - **Dimension(s):** Data Integrity & Audit
 - **Severity:** High · **Confidence:** 10
@@ -72,6 +74,7 @@ No `.audit/history/*.json` existed before this run and no prior-fix list is deri
 - **Recommended fix:** POST to Formspree exactly like `contact/page.tsx:242` (including `g-recaptcha-response`), show the success message only on a 2xx response, and surface the failure state per RULES.md §4.4.
 
 ### F2 — HIGH · "SEO audit" tool is fully simulated with hardcoded scores and fake progress
+
 - **Category:** Business Logic / Data Integrity
 - **Dimension(s):** Data Integrity & Audit
 - **Severity:** High · **Confidence:** 10
@@ -83,6 +86,7 @@ No `.audit/history/*.json` existed before this run and no prior-fix list is deri
 - **Recommended fix:** Either remove the page, clearly label it a demo/interactive wireframe, or wire it to a real server-side crawler. Never present simulated output as analysis.
 
 ### F3 — HIGH · Analytics load unconditionally despite a consent banner that claims compliance (GDPR exposure)
+
 - **Category:** Privacy Compliance / Frontend Security
 - **Dimension(s):** Frontend Security, DevOps & Configuration
 - **Severity:** High · **Confidence:** 10
@@ -94,6 +98,7 @@ No `.audit/history/*.json` existed before this run and no prior-fix list is deri
 - **Recommended fix:** Gate GA/GTM/Clarity behind the consent value (e.g., set cookies/data-layer only after `"accepted"`), or strip the consent banner entirely and the "one tiny cookie" claim. Keep analytics server-config via GTM for the accepted path only.
 
 ### F4 — MEDIUM · reCAPTCHA can silently disappear and is never verified app-side
+
 - **Category:** Bot protection / Input Validation
 - **Dimension(s):** Frontend Security, Input Validation
 - **Severity:** Medium · **Confidence:** 9
@@ -105,6 +110,7 @@ No `.audit/history/*.json` existed before this run and no prior-fix list is deri
 - **Recommended fix:** Fail closed — render the widget when the key is missing in production (or refuse to submit), and verify the token on a server function/route rather than trusting the client.
 
 ### F5 — MEDIUM · CSP allows `unsafe-eval` and `unsafe-inline` in `script-src`
+
 - **Category:** Security hardening
 - **Dimension(s):** API Security, Frontend Security
 - **Severity:** Medium · **Confidence:** 10
@@ -116,6 +122,7 @@ No `.audit/history/*.json` existed before this run and no prior-fix list is deri
 - **Recommended fix:** Move inline analytics into external `.js` files, use strict nonces/hashes, and drop `unsafe-eval`/`unsafe-inline`; re-test GTM/Clarity after tightening.
 
 ### F6 — MEDIUM · Portfolio case studies use placeholder URLs, templated copy, and unverifiable metrics
+
 - **Category:** Data Integrity / Business Logic
 - **Dimension(s):** Data Integrity & Audit
 - **Severity:** Medium · **Confidence:** 9
@@ -126,6 +133,7 @@ No `.audit/history/*.json` existed before this run and no prior-fix list is deri
 - **Recommended fix:** Either publish real client links/screenshots (with permission), or label case studies as sanitized/internal prototypes. Do not ship `devflow.co.in` self-links as client URLs.
 
 ### F7 — LOW · Blog data hygiene: duplicate dates across posts
+
 - **Category:** Data Integrity
 - **Dimension(s):** Data Integrity & Audit
 - **Severity:** Low · **Confidence:** 10
@@ -133,6 +141,7 @@ No `.audit/history/*.json` existed before this run and no prior-fix list is deri
 - **Impact:** Erodes content credibility; readers and AI crawlers see repeated identical publish dates. `sameAs`/date schema feeds this into search results.
 
 ### F8 — LOW · Sitemap `lastModified` is regenerated every build
+
 - **Category:** SEO churn
 - **Dimension(s):** Data Integrity & Audit
 - **Severity:** Low · **Confidence:** 10
@@ -140,6 +149,7 @@ No `.audit/history/*.json` existed before this run and no prior-fix list is deri
 - **Impact:** Every deploy re-stamps every URL as "just modified," confusing crawlers and causing unnecessary re-crawl of unchanged pages.
 
 ### F9 — LOW · `security.txt` is minimal (no PGP key, no encryption policy)
+
 - **Category:** Compliance / Defense-in-depth
 - **Dimension(s):** DevOps & Configuration
 - **Severity:** Low · **Confidence:** 10
@@ -147,6 +157,7 @@ No `.audit/history/*.json` existed before this run and no prior-fix list is deri
 - **Impact:** Security researchers cannot report vulnerabilities to an encrypted contact; minor, but free to fix.
 
 ### F10 — LOW · Client error boundary logs to console in production
+
 - **Category:** Observability hygiene
 - **Dimension(s):** DevOps & Configuration
 - **Severity:** Low · **Confidence:** 10
@@ -154,6 +165,7 @@ No `.audit/history/*.json` existed before this run and no prior-fix list is deri
 - **Impact:** Console noise in production; error details are not surfaced to users (good), so impact is minimal.
 
 ### F11 — MEDIUM · Dependency tree carries 5 high-severity advisories (all fixable)
+
 - **Category:** Supply chain
 - **Dimension(s):** Dependencies
 - **Severity:** Medium · **Confidence:** 10
@@ -194,4 +206,4 @@ No `.audit/history/*.json` existed before this run and no prior-fix list is deri
 
 ---
 
-*Report generated per Audit.md. Known Prior Fixes section skipped because no prior audit history exists in this repo (Rule 7 not applicable to baseline).*
+_Report generated per Audit.md. Known Prior Fixes section skipped because no prior audit history exists in this repo (Rule 7 not applicable to baseline)._

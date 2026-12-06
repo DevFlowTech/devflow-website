@@ -1,5 +1,51 @@
 @import "tailwindcss";
 
+@theme inline {
+  --font-sans: var(--font-sans), system-ui, sans-serif;
+  --font-display: var(--font-serif), system-ui, sans-serif;
+  --font-mono: var(--font-mono), monospace;
+
+  --color-devflow-black: var(--devflow-black);
+  --color-devflow-charcoal: var(--devflow-charcoal);
+  --color-devflow-dark: var(--devflow-dark);
+
+  --color-devflow-gray-100: var(--devflow-gray-100);
+  --color-devflow-gray-200: var(--devflow-gray-200);
+  --color-devflow-gray-300: var(--devflow-gray-300);
+  --color-devflow-gray-400: var(--devflow-gray-400);
+  --color-devflow-gray-500: var(--devflow-gray-500);
+  --color-devflow-gray-600: var(--devflow-gray-600);
+  --color-devflow-gray-700: var(--devflow-gray-700);
+
+  --color-devflow-blue: var(--devflow-blue);
+  --color-devflow-blue-50: var(--devflow-blue-50);
+  --color-devflow-blue-100: var(--devflow-blue-100);
+  --color-devflow-blue-200: var(--devflow-blue-200);
+  --color-devflow-blue-300: var(--devflow-blue-300);
+  --color-devflow-blue-400: var(--devflow-blue-400);
+  --color-devflow-blue-500: var(--devflow-blue);
+  --color-devflow-blue-600: var(--devflow-blue-600);
+  --color-devflow-blue-700: var(--devflow-blue-700);
+  --color-devflow-blue-800: var(--devflow-blue-800);
+  --color-devflow-blue-900: var(--devflow-blue-900);
+
+  --color-devflow-green: var(--devflow-green);
+  --color-devflow-green-50: var(--devflow-green-50);
+  --color-devflow-green-100: var(--devflow-green-100);
+  --color-devflow-green-200: var(--devflow-green-200);
+  --color-devflow-green-300: var(--devflow-green-300);
+  --color-devflow-green-400: var(--devflow-green-400);
+  --color-devflow-green-500: var(--devflow-green);
+  --color-devflow-green-600: var(--devflow-green-600);
+  --color-devflow-green-700: var(--devflow-green-700);
+  --color-devflow-green-800: var(--devflow-green-800);
+  --color-devflow-green-900: var(--devflow-green-900);
+
+  --color-devflow-peach: var(--surface-peach);
+  --color-devflow-peach-100: var(--surface-peach-deep);
+  --color-devflow-peach-200: var(--border-peach);
+}
+
 
 :root {
   /* Mapping styles to the new font variables */
@@ -10,16 +56,19 @@
   /* Custom properties for dynamic theming - Brand Blue Light Mode */
   --accent-pulse: #0225dc;
   --accent-glow: rgba(2, 37, 220, 0.08);
-  --surface-primary: #ffffff;
-  --surface-elevated: #f4f4f5;
-  --surface-card: rgba(255, 255, 255, 0.7);
+  --surface-primary: #fff9f4;
+  --surface-elevated: #fff2e8;
+  --surface-peach: #fff9f4;
+  --surface-peach-deep: #fde8d7;
+  --border-peach: #f9dcc4;
+  --surface-card: rgba(255, 255, 255, 0.85);
   --border-subtle: rgba(0, 0, 0, 0.06);
   --border-accent: rgba(2, 37, 220, 0.08);
 
-  /* DevFlow Colors (Mapped for light mode transition) */
-  --devflow-black: #ffffff;      /* Swapping backgrounds to white */
-  --devflow-charcoal: #f4f4f5;   /* Swapping panels to light gray */
-  --devflow-dark: #fafafa;       /* Swapping sections to lighter gray */
+  /* DevFlow Colors (Warm Peach White undertone + Sapphire) */
+  --devflow-black: #fff9f4;
+  --devflow-charcoal: #fff2e8;
+  --devflow-dark: #fff5ec;
   --devflow-blue: #0225dc;
   --devflow-green: #0225dc;      /* Lime green matches to brand blue */
   --devflow-gold: #1e3a8a;       /* Mapped to deep royal blue for contrast */
@@ -1496,10 +1545,11 @@ ul.premium-list li::before {
 
 /* ========================================
    LIGHT THEME TRANSITION OVERRIDES
+   (Scoped only to legacy dark-token containers so standard Tailwind text-white works cleanly)
    ======================================== */
 
-.text-white {
-  color: #18181b !important;
+:where(.bg-devflow-black, .bg-devflow-charcoal, .bg-devflow-dark) .text-white {
+  color: #18181b;
 }
 
 /* exceptions where text must be white */
@@ -1511,26 +1561,15 @@ ul.premium-list li::before {
 .badge-premium *,
 .bg-devflow-green,
 .bg-devflow-green *,
-.bg-devflow-blue,
-.bg-devflow-blue *,
-.bg-emerald-500,
-.bg-emerald-500 *,
-.bg-red-500,
-.bg-red-500 *,
-.bg-yellow-500,
-.bg-yellow-500 *,
-.bg-green-500,
-.bg-green-500 *,
 .text-white-except-light {
-  color: #ffffff !important;
+  color: #ffffff;
 }
 
 /* Layout container background conversion */
 .bg-devflow-black,
 .bg-devflow-charcoal,
-.bg-devflow-dark,
-.bg-black {
-  background-color: var(--surface-primary) !important;
+.bg-devflow-dark {
+  background-color: var(--surface-primary);
 }
 
 /* Border overrides to subtle light borders */
@@ -1540,41 +1579,31 @@ ul.premium-list li::before {
 .border-white\/\[0\.04\],
 .border-white\/\[0\.05\],
 .border-white\/\[0\.08\] {
-  border-color: rgba(0, 0, 0, 0.08) !important;
+  border-color: rgba(0, 0, 0, 0.08);
 }
 
 /* Ensure text variables have strict overrides if needed */
 .text-devflow-gray-100 {
-  color: var(--devflow-gray-100) !important;
+  color: var(--devflow-gray-100);
 }
 .text-devflow-gray-200 {
-  color: var(--devflow-gray-200) !important;
+  color: var(--devflow-gray-200);
 }
 .text-devflow-gray-300 {
-  color: var(--devflow-gray-300) !important;
+  color: var(--devflow-gray-300);
 }
 .text-devflow-gray-400 {
-  color: var(--devflow-gray-400) !important;
-}
-
-/* Navigation items adjustment - darker for light bg contrast */
-nav a {
-  color: var(--devflow-gray-200) !important;
-}
-nav a:hover {
-  color: var(--devflow-green) !important;
+  color: var(--devflow-gray-400);
 }
 
 /* Recaptcha theme alignment helper */
 iframe[title="reCAPTCHA"] {
-  filter: invert(0) !important;
+  filter: invert(0);
 }
 
-/* Fix hover:text-white for light theme - show brand blue instead of invisible */
-.hover\:text-white:hover,
-.lg\:hover\:text-white:hover,
-.md\:hover\:text-white:hover {
-  color: var(--devflow-green) !important;
+/* Fix hover:text-white only inside legacy light containers */
+:where(.bg-devflow-black, .bg-devflow-charcoal) .hover\:text-white:hover {
+  color: var(--devflow-blue);
 }
 
 /* Mobile menu backdrop - keep dark overlay visible even in light theme */

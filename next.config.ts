@@ -124,6 +124,51 @@ const nextConfig: NextConfig = {
         destination: "/services/seo",
         permanent: true,
       },
+      {
+        source: "/case-studies",
+        destination: "/work",
+        permanent: true,
+      },
+      {
+        source: "/case-studies/:slug",
+        destination: "/work/:slug",
+        permanent: true,
+      },
+      {
+        source: "/expertise",
+        destination: "/services",
+        permanent: true,
+      },
+      {
+        source: "/technology-stack",
+        destination: "/technology",
+        permanent: true,
+      },
+      {
+        source: "/services/enterprise-seo",
+        destination: "/services/seo",
+        permanent: true,
+      },
+      {
+        source: "/services/custom-software-erp",
+        destination: "/services/erp-crm-development",
+        permanent: true,
+      },
+      {
+        source: "/services/aeo",
+        destination: "/services/geo-aeo",
+        permanent: true,
+      },
+      {
+        source: "/services/geo",
+        destination: "/services/geo-aeo",
+        permanent: true,
+      },
+      {
+        source: "/seo-audit",
+        destination: "/resources/tools/seo-audit",
+        permanent: true,
+      },
     ];
   },
 

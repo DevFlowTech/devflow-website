@@ -2,22 +2,22 @@ import type { Metadata } from "next";
 import ServicesClient from "./ServicesClient";
 
 export const metadata: Metadata = {
-  title: "Services | Custom Software, AI & ERP Development | DevFlow Technology",
+  title: "Services | Development & Digital Growth",
   description:
-    "Comprehensive IT services from DevFlow Technology: custom software development, AI integration, ERP systems, SaaS development, mobile apps, and technical SEO — all from Ahmedabad, India.",
+    "Explore DevFlow's Build & Grow services: web development, custom software, SaaS, e-commerce, AI automation, technical SEO, AEO/GEO, performance marketing, and CRO.",
   keywords: [
-    "custom software development services",
-    "AI integration services India",
-    "ERP development Ahmedabad",
-    "SaaS development services India",
-    "DevFlow Technology services",
-    "IT services Ahmedabad Gujarat",
+    "web development services",
+    "custom software development",
+    "digital marketing agency services",
+    "SEO and AI search optimization",
+    "performance marketing agency",
+    "conversion rate optimization",
   ],
   alternates: { canonical: "https://www.devflow.co.in/services" },
   openGraph: {
-    title: "IT Services | DevFlow Technology — Custom Software & AI Development",
+    title: "Services | DevFlow — Development & Digital Growth",
     description:
-      "Engineering-first software development services: custom software, AI agents, ERP, SaaS, mobile apps, and GEO/SEO optimization.",
+      "Full-stack software engineering paired with SEO, AEO/GEO, performance marketing, and conversion optimization.",
     url: "https://www.devflow.co.in/services",
   },
 };

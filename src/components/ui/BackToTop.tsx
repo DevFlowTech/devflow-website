@@ -34,7 +34,7 @@ export default function BackToTop() {
           whileHover={{ scale: 1.05 }}
           whileTap={{ scale: 0.95 }}
           onClick={scrollToTop}
-          className="fixed bottom-8 right-8 z-50 w-12 h-12 rounded-full bg-devflow-charcoal border border-white/10 text-white flex items-center justify-center transition-colors duration-150 hover:border-white/20"
+          className="fixed bottom-24 right-6 z-40 w-12 h-12 rounded-full bg-white border border-slate-200 text-slate-900 shadow-lg flex items-center justify-center transition-colors duration-150 hover:border-devflow-blue hover:text-devflow-blue"
           aria-label="Back to top"
         >
           <svg

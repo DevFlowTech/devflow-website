@@ -1040,91 +1040,82 @@ const faqSchema = {
   mainEntity: [
     {
       "@type": "Question",
-      name: "What is Generative Engine Optimization (GEO) and does DevFlow implement it?",
+      name: "Which is the best digital marketing agency in Ahmedabad?",
       acceptedAnswer: {
         "@type": "Answer",
-        text: "Generative Engine Optimization (GEO) involves structuring content, entities, metadata, and structured data to improve discoverability across search engines and AI-powered search experiences. At DevFlow, our approach includes clear information architecture, entity consistency, standard Schema.org structured data, authoritative technical content, internal linking, semantic HTML, and machine-readable information to ensure factual consistency.",
+        text: "The right digital marketing agency depends on your business goals, industry, budget and the services you need. Compare agencies based on their strategy, relevant experience, communication, deliverables and verified results. DevFlow provides digital marketing, SEO and development services for businesses looking to improve their online presence.",
       },
     },
     {
       "@type": "Question",
-      name: "How does DevFlow build custom ERP and logistics databases?",
+      name: "What services does a digital marketing agency provide?",
       acceptedAnswer: {
         "@type": "Answer",
-        text: "We design custom ERP and business tracking systems using Next.js, Node.js, and SQL databases, integrated with real-time WebSockets. This eliminates discrepancies between legacy silos and unifies supply chain telemetry, saving operational overhead.",
+        text: "A digital marketing agency may provide SEO, local SEO, content marketing, paid advertising, social media marketing, conversion optimization and analytics. The right combination depends on your audience and business objectives.",
       },
     },
     {
       "@type": "Question",
-      name: "What technologies does DevFlow specialize in for SaaS launches?",
+      name: "How much does digital marketing cost in Ahmedabad?",
       acceptedAnswer: {
         "@type": "Answer",
-        text: "We specialize in headless React frontends, Next.js, TypeScript, Go (Golang), and AWS microservices. We build secure multi-tenant isolation architectures and configure Stripe billing engines (recurring subscriptions and invoice workflows).",
+        text: "Digital marketing costs depend on the services included, campaign scope, competition, content requirements and advertising budget. A proper proposal should explain the deliverables, management fees and any separate advertising costs.",
       },
     },
     {
       "@type": "Question",
-      name: "Can DevFlow help optimize our local Google Business Profile (GMB) pack ranking?",
+      name: "How do I choose a web development company in Ahmedabad?",
       acceptedAnswer: {
         "@type": "Answer",
-        text: "Yes. We configure map api listings, align address footprints, and deploy review aggregation schemas. This helps capture the Google Maps 3-Pack rankings, driving inbound organic calls without paid ad campaigns.",
+        text: "Review the company's previous work, technical capabilities, communication process, project scope, security practices, maintenance options and ability to understand your business requirements.",
       },
     },
     {
       "@type": "Question",
-      name: "Do you provide automated web crawling and data extraction services?",
+      name: "How much does website development cost in Ahmedabad?",
       acceptedAnswer: {
         "@type": "Answer",
-        text: "Absolutely. We write multi-threaded Puppeteer scraping automation engines backed by Redis cache queues to crawl pages, parse complex structures, and update catalogs with zero blocks.",
-      },
-    },
-    // Local SEO FAQs
-    {
-      "@type": "Question",
-      name: "Why choose DevFlow Technology as your AI development company in Ahmedabad?",
-      acceptedAnswer: {
-        "@type": "Answer",
-        text: "DevFlow Technology is a leading AI development company in Ahmedabad with expertise in LLM integration, RAG systems, custom AI models, and generative AI applications. We serve clients across Gujarat including Ahmedabad, Gandhinagar, Surat, and Vadodara with local support and global delivery standards.",
+        text: "Website development costs vary according to design complexity, number of pages, custom functionality, integrations and ongoing support requirements. Request a project-specific estimate rather than relying on a generic price.",
       },
     },
     {
       "@type": "Question",
-      name: "What makes DevFlow the best SEO company in Ahmedabad?",
+      name: "How long does it take to develop a business website?",
       acceptedAnswer: {
         "@type": "Answer",
-        text: "DevFlow combines technical SEO expertise with AI-powered optimization including GEO (Generative Engine Optimization) and AEO (Answer Engine Optimization). We deliver measurable results for Ahmedabad businesses through technical audits, local SEO, Core Web Vitals optimization, and schema markup implementation.",
+        text: "The timeline depends on project scope, content readiness, design complexity, integrations and feedback cycles. A standard business website generally requires less work than a custom web application or e-commerce platform.",
       },
     },
     {
       "@type": "Question",
-      name: "How much does custom web development cost in Ahmedabad?",
+      name: "What is the difference between SEO, AEO and GEO?",
       acceptedAnswer: {
         "@type": "Answer",
-        text: "Custom web development costs in Ahmedabad vary based on complexity. A basic business website starts at ₹1,50,000, while complex web applications with custom features range from ₹5,00,000 to ₹50,00,000+. DevFlow offers transparent pricing and free project discovery consultations.",
+        text: "SEO focuses on improving visibility in search engines. AEO focuses on making content useful and accessible for answer-based search experiences. GEO focuses on improving how useful and credible content can be discovered and referenced by generative AI systems.",
       },
     },
     {
       "@type": "Question",
-      name: "Does DevFlow provide mobile app development services in Gujarat?",
+      name: "Can SEO and web development be handled by the same agency?",
       acceptedAnswer: {
         "@type": "Answer",
-        text: "Yes, DevFlow is a premier mobile app development company in Ahmedabad serving all of Gujarat. We build native iOS (Swift), Android (Kotlin), and cross-platform apps (Flutter, React Native) for startups and enterprises across Ahmedabad, Gandhinagar, Surat, Vadodara, and Rajkot.",
+        text: "Yes. An agency with both development and SEO capabilities can coordinate technical implementation, website structure, content optimization and search visibility under one strategy.",
       },
     },
     {
       "@type": "Question",
-      name: "What IT services does DevFlow offer as an IT company in Ahmedabad?",
+      name: "Does DevFlow work with businesses outside Ahmedabad?",
       acceptedAnswer: {
         "@type": "Answer",
-        text: "As a full-service IT company in Ahmedabad, DevFlow provides: custom software development, AI/ML solutions, web and mobile app development, cloud & DevOps, ERP/CRM systems, IT consulting, digital transformation, staff augmentation, and managed IT services for businesses across Gujarat.",
+        text: "Yes. While DevFlow is based in Ahmedabad, Gujarat, we work with businesses across India and internationally through structured remote collaboration, regular video check-ins, shared project milestones and direct founder involvement.",
       },
     },
     {
       "@type": "Question",
-      name: "Where is DevFlow Technology located in Ahmedabad?",
+      name: "How can I get started with DevFlow?",
       acceptedAnswer: {
         "@type": "Answer",
-        text: "DevFlow Technology is located at Opp. Empty Plot, Near Swaminarayan Temple, Navapura, Sarkhej-Bavla Highway, Ahmedabad, Gujarat 382210. We serve clients across Ahmedabad, Gandhinagar, Surat, Vadodara, and all of Gujarat with local presence and global delivery capabilities.",
+        text: "Start by sharing your business, project requirements and objectives through our contact form. Our team can review the requirements and discuss a suitable approach and project scope.",
       },
     },
   ],

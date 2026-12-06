@@ -132,7 +132,7 @@ export default function AIChatbot() {
 
     setIsSubmittingLead(true);
     try {
-      const res = await fetch("https://formspree.io/f/meeyqenk", {
+      const res = await fetch("/api/lead", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({
@@ -144,6 +144,8 @@ export default function AIChatbot() {
         }),
       });
 
+      const data = await res.json().catch(() => ({}));
+
       if (res.ok) {
         setLeadSubmitted(true);
         setShowLeadForm(false);
@@ -154,21 +156,37 @@ export default function AIChatbot() {
             {
               id: Math.random().toString(),
               sender: "bot",
-              text: `✅ **CONNECTION REQUEST DISPATCHED!**\n\nThank you, **${leadName}**! Your request has been sent directly to founders **Prince Gajjar (CEO)** & **Bhavin Rajput (CTO)**.\n\nWe will reach out to you at **${leadEmail}** ${leadPhone ? `or **${leadPhone}**` : ""} within 24 hours to schedule your technical consultation.`,
+              text: `✅ **Request sent!**\n\nThank you, **${leadName}**! Your message has been delivered to founders **Prince Gajjar (CEO)** and **Bhavin Rajput (CTO)**.\n\nWe will reach out at **${leadEmail}** ${leadPhone ? `or **${leadPhone}**` : ""} within 24 hours.`,
               timestamp: new Date(),
               suggestions: [
-                { title: "View Case Studies", path: "/case-studies", icon: "💼" },
-                { title: "Check Technology Stack", path: "/technology", icon: "💻" },
-                { title: "Why DevFlow", path: "/why-devflow", icon: "⚡" },
+                { title: "Explore Our Work", path: "/work", icon: "💼" },
+                { title: "View Services", path: "/services", icon: "⚡" },
+                { title: "Why DevFlow", path: "/why-devflow", icon: "✨" },
               ],
             },
           ]);
         }, 400);
       } else {
-        alert("Connection request failed. Please email us directly at info@devflow.co.in");
+        setMessages((prev) => [
+          ...prev,
+          {
+            id: Math.random().toString(),
+            sender: "bot",
+            text: data.error || "Could not send your request right now. Please email us directly at info@devflow.co.in.",
+            timestamp: new Date(),
+          },
+        ]);
       }
     } catch {
-      alert("Network error. Please email us directly at info@devflow.co.in");
+      setMessages((prev) => [
+        ...prev,
+        {
+          id: Math.random().toString(),
+          sender: "bot",
+          text: "Network error while sending your request. Please email us directly at info@devflow.co.in.",
+          timestamp: new Date(),
+        },
+      ]);
     } finally {
       setIsSubmittingLead(false);
     }
@@ -184,7 +202,7 @@ export default function AIChatbot() {
     return parts.map((part, idx) => {
       if (part.startsWith("**") && part.endsWith("**")) {
         return (
-          <strong key={idx} className="font-semibold text-white">
+          <strong key={idx} className="font-semibold text-slate-900">
             {part.slice(2, -2)}
           </strong>
         );
@@ -198,12 +216,12 @@ export default function AIChatbot() {
       {/* Collapsed Toggle Button */}
       <motion.button
         onClick={() => setIsOpen(!isOpen)}
-        className="relative w-14 h-14 rounded-full bg-devflow-green text-devflow-black flex items-center justify-center shadow-[0_0_25px_rgba(186,230,84,0.35)] hover:scale-105 hover:shadow-[0_0_35px_rgba(186,230,84,0.55)] transition-all duration-200 cursor-pointer font-bold"
+        className="relative w-14 h-14 rounded-full bg-devflow-blue text-white flex items-center justify-center shadow-[0_8px_24px_rgba(2,37,220,0.3)] hover:scale-105 hover:shadow-[0_12px_30px_rgba(2,37,220,0.4)] transition-all duration-200 cursor-pointer font-bold"
         whileTap={{ scale: 0.95 }}
         aria-label={isOpen ? "Close chat" : "Open AI assistant"}
       >
         {!isOpen && (
-          <span className="absolute inset-0 rounded-full bg-devflow-green/20 animate-ping pointer-events-none" />
+          <span className="absolute inset-0 rounded-full bg-devflow-blue/20 animate-ping pointer-events-none" />
         )}
         <AnimatePresence mode="wait">
           {isOpen ? (
@@ -214,7 +232,7 @@ export default function AIChatbot() {
               exit={{ rotate: 90, opacity: 0 }}
               transition={{ duration: 0.2 }}
             >
-              <FiX className="w-6 h-6 text-devflow-black" />
+              <FiX className="w-6 h-6 text-white" />
             </motion.div>
           ) : (
             <motion.div
@@ -225,8 +243,8 @@ export default function AIChatbot() {
               transition={{ duration: 0.2 }}
               className="relative flex items-center justify-center"
             >
-              <FiMessageSquare className="w-6 h-6 text-devflow-black" />
-              <FiCompass className="w-3 h-3 absolute -top-1 -right-1 text-devflow-black font-bold" />
+              <FiMessageSquare className="w-6 h-6 text-white" />
+              <FiCompass className="w-3 h-3 absolute -top-1 -right-1 text-white font-bold" />
             </motion.div>
           )}
         </AnimatePresence>

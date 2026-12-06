@@ -67,12 +67,9 @@ export default function sitemap(): MetadataRoute.Sitemap {
       changeFrequency: "weekly" as const,
       priority: 0.8,
     },
-    {
-      url: `${baseUrl}/expertise`,
-      lastModified: LAST_SEO_REWRITE,
-      changeFrequency: "weekly" as const,
-      priority: 0.8,
-    },
+    // Consolidated /expertise -> /services, /case-studies -> /work,
+    // /technology-stack -> /technology, /services/enterprise-seo -> /services/seo,
+    // /services/custom-software-erp -> /services/erp-crm-development (301 in next.config.ts)
     // ponytail: REMOVED 7 URLs that 301-redirect via next.config.ts:
     // /software-development-company-ahmedabad, /ai-development-company-ahmedabad,
     // /web-development-company-ahmedabad, /mobile-app-development-company-ahmedabad,
@@ -135,31 +132,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
       priority: 0.8,
     },
     {
-      url: `${baseUrl}/technology-stack`,
-      lastModified: LAST_SEO_REWRITE,
-      changeFrequency: "monthly" as const,
-      priority: 0.8,
-    },
-    {
-      url: `${baseUrl}/case-studies`,
-      lastModified: LAST_SEO_REWRITE,
-      changeFrequency: "weekly" as const,
-      priority: 0.8,
-    },
-    {
       url: `${baseUrl}/services/saas-development`,
-      lastModified: LAST_SEO_REWRITE,
-      changeFrequency: "monthly" as const,
-      priority: 0.8,
-    },
-    {
-      url: `${baseUrl}/services/custom-software-erp`,
-      lastModified: LAST_SEO_REWRITE,
-      changeFrequency: "monthly" as const,
-      priority: 0.8,
-    },
-    {
-      url: `${baseUrl}/services/enterprise-seo`,
       lastModified: LAST_SEO_REWRITE,
       changeFrequency: "monthly" as const,
       priority: 0.8,
@@ -268,13 +241,16 @@ export default function sitemap(): MetadataRoute.Sitemap {
     priority: 0.8,
   }));
 
-  // Dynamic Services pages
-  const serviceEntries = Object.keys(servicesData).map((slug) => ({
-    url: `${baseUrl}/services/${slug}`,
-    lastModified: LAST_SEO_REWRITE,
-    changeFrequency: "weekly" as const,
-    priority: 0.9,
-  }));
+  // Dynamic Services pages (exclude slugs consolidated via 301 redirects)
+  const redirectedServiceSlugs = new Set(["aeo", "geo"]);
+  const serviceEntries = Object.keys(servicesData)
+    .filter((slug) => !redirectedServiceSlugs.has(slug))
+    .map((slug) => ({
+      url: `${baseUrl}/services/${slug}`,
+      lastModified: LAST_SEO_REWRITE,
+      changeFrequency: "weekly" as const,
+      priority: 0.9,
+    }));
 
   // Dynamic Industries pages
   const industryEntries = Object.keys(industriesData).map((slug) => ({
