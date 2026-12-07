@@ -2265,6 +2265,8 @@ export const servicesData: Record<string, ServiceDetail> = {
     faqs: [
       { question: "What is the difference between SEO, AEO, and GEO?", answer: "SEO helps your pages rank in traditional search results. AEO structures answers so search and voice engines can extract them directly. GEO strengthens your brand's entity authority and factual density so generative AI tools cite and recommend you." },
       { question: "Can you guarantee ChatGPT will recommend our company?", answer: "No ethical agency can guarantee AI citations, because LLM outputs are probabilistic. What we can guarantee is clean technical accessibility, strong entity consistency, and citation-worthy content that gives your brand the best possible foundation." },
+      { question: "Do I still need traditional SEO if I invest in AEO and GEO?", answer: "Yes. AI search engines and Google AI Overviews rely heavily on crawlable, authoritative, well-linked websites. Technical SEO is the foundation that makes AEO and GEO possible." },
+      { question: "Is AEO and GEO useful for businesses in Ahmedabad and Gujarat?", answer: "Yes. Buyers searching for B2B suppliers, software partners, healthcare, real estate, and professional services in Ahmedabad increasingly ask Google AI Overviews and ChatGPT for shortlists before visiting a website." },
     ],
     technologies: ["Server-Side Rendering", "JSON-LD", "llms.txt", "Technical SEO", "Content Architecture"],
     caseStudies: [
@@ -2282,6 +2284,95 @@ export const servicesData: Record<string, ServiceDetail> = {
     checklist: ["Check AI crawler access in robots.txt", "Verify core content renders in raw HTML", "Align entity info across site and directories"],
     expertInsights: "You don't need to choose between writing for humans and optimizing for AI—clear, direct, well-structured answers win with both.",
     ctaText: "Audit Your AI Search Visibility",
+    contentSections: [
+      {
+        heading: "AEO & GEO Services in Ahmedabad & India: Built for How Search Works Now",
+        intro:
+          "Search has shifted from ten blue links to synthesized answers. Buyers in Ahmedabad, across India, and globally now ask Google AI Overviews, ChatGPT, Perplexity, and Gemini to compare vendors, explain services, and recommend partners before they ever click a website.",
+        subsections: [
+          {
+            title: "What Is Answer Engine Optimization (AEO)?",
+            paragraphs: [
+              "Answer Engine Optimization (AEO) structures your website so search engines and voice assistants can extract a direct, self-contained answer to a user's question. Instead of burying the point under three paragraphs of marketing fluff, AEO leads with clear definitions, question-based headings, comparison tables, and FAQPage/Service schema.",
+              "AEO targets Featured Snippets, People Also Ask (PAA) boxes, voice search results, and the direct-answer layer inside AI Overviews.",
+            ],
+            bullets: [
+              "Concise 40–60 word direct-answer blocks that stand on their own",
+              "Clean H1/H2/H3 hierarchy and semantic HTML",
+              "Structured comparison tables and FAQPage JSON-LD",
+            ],
+          },
+          {
+            title: "What Is Generative Engine Optimization (GEO)?",
+            paragraphs: [
+              "Generative Engine Optimization (GEO) focuses on how Large Language Models (LLMs) and AI search engines understand, verify, and cite your brand. Generative engines synthesize information from multiple sources and credit brands that demonstrate clear entity identity, factual consistency, and topical depth.",
+              "At DevFlow, we pair content engineering with codebase-level technical SEO—ensuring your core answers, schema, and entity relationships render in server-side HTML rather than being hidden behind client-side JavaScript.",
+            ],
+          },
+        ],
+      },
+      {
+        heading: "Why Ahmedabad & Gujarat Industries Need AI Search Visibility",
+        intro:
+          "Whether you are a B2B manufacturer, exporter, SaaS company, healthcare clinic, or real estate developer in Ahmedabad and Gujarat, early AEO and GEO adoption builds a measurable visibility advantage.",
+        subsections: [
+          {
+            title: "Textile Exporters, Pharma & B2B Manufacturing",
+            paragraphs: [
+              "Global procurement teams increasingly ask ChatGPT or Perplexity to shortlist suppliers by certification, capacity, and compliance (such as GOTS, ISO, or WHO-GMP). If your product specifications and certifications are trapped inside PDFs or thin brochure pages, AI assistants cannot verify or cite your company.",
+              "We structure specification-led, crawlable service and product pages so both human buyers and AI systems can accurately read your capabilities without exaggerating claims.",
+            ],
+          },
+          {
+            title: "SG Highway Enterprises, Healthcare & Real Estate",
+            paragraphs: [
+              "Local buyers in Ahmedabad and Gandhinagar ask conversational queries about RERA-registered projects, specialist clinics, and B2B service providers. Combining Local SEO (Google Business Profile, consistent NAP) with AEO/GEO ensures your brand appears in both Google Map Packs and AI Overviews.",
+            ],
+          },
+        ],
+      },
+      {
+        heading: "DevFlow's Engineering-Led AEO & GEO Methodology",
+        intro:
+          "Most agencies treat AEO and GEO as a copywriting exercise. Because DevFlow is a development-led growth agency, we fix both the content layer and the codebase layer.",
+        subsections: [
+          {
+            title: "1. Server-Side HTML & AI Crawler Accessibility",
+            paragraphs: [
+              "Many modern React websites render key copy only after client-side JavaScript executes. We verify that your core answers, comparison tables, and structured data render directly in server-side HTML, alongside clean robots.txt, XML sitemaps, and llms.txt entity alignment.",
+            ],
+          },
+          {
+            title: "2. JSON-LD Entity @graph & Schema Architecture",
+            paragraphs: [
+              "We implement connected Organization, Service, Person (founder/author), BreadcrumbList, and FAQPage JSON-LD schemas so search engines and LLMs can unambiguously link DevFlow's services, locations, and verified work.",
+            ],
+          },
+          {
+            title: "3. Answer-First Content & Topic Clusters",
+            paragraphs: [
+              "We replace vague marketing copy with concise 40–60 word direct answers, structured comparison tables, and interlinked topic clusters—making your pages easy for both humans and answer engines to parse.",
+            ],
+          },
+        ],
+      },
+      {
+        heading: "How to Evaluate an AEO & GEO Agency Without Falling for Hype",
+        intro:
+          "Many agencies now add 'AEO' and 'GEO' labels to standard SEO packages. Before signing a retainer, ask for concrete, verifiable evidence.",
+        subsections: [
+          {
+            title: "4 Questions to Ask Any AEO/GEO Provider",
+            paragraphs: [
+              "1. Do you promise guaranteed #1 rankings or guaranteed ChatGPT citations? Walk away from anyone who does—LLM outputs are probabilistic, and no ethical agency can guarantee specific AI recommendations.",
+              "2. Will you fix rendering and schema directly in our codebase? Static PDF recommendations rarely get implemented on time.",
+              "3. How do you track AI visibility? Ask to see the exact list of buyer questions monitored across Google AI Overviews, ChatGPT, and Perplexity.",
+              "4. Who owns the content, data, and logins? Ensure 100% ownership of your website, Search Console, GA4, and content assets.",
+            ],
+          },
+        ],
+      },
+    ],
   },
   "digital-marketing": {
     slug: "digital-marketing",
