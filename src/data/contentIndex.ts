@@ -3640,6 +3640,22 @@ export const siteContent: ContentEntry[] = [
     path: "/blog/ai-agents-vs-chatbots-enterprise-guide-2026",
     icon: "📝",
   },
+  {
+    id: "blog/autonomous-ai-agents-business-impact",
+    title: "Autonomous Ai Agents Business Impact: Enterprise Architecture & Implementation Guide",
+    type: "blog",
+    summary: "A technical engineering blueprint for autonomous ai agents business impact: architecture patterns, performance benchmarks, cost ROI, and production best practices.",
+    keywords: [
+      "Autonomous Ai Agents Business Impact",
+      "Autonomous Ai Agents Business Impact guide",
+      "enterprise Autonomous Ai Agents Business Impact",
+      "custom software development",
+      "DevFlow technology",
+      "enterprise architecture"
+],
+    path: "/blog/autonomous-ai-agents-business-impact",
+    icon: "📝",
+  },
 ];
 
 /**
