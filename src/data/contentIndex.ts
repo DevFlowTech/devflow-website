@@ -3656,6 +3656,22 @@ export const siteContent: ContentEntry[] = [
     path: "/blog/autonomous-ai-agents-business-impact",
     icon: "📝",
   },
+  {
+    id: "blog/enterprise-prompt-engineering-best-practices",
+    title: "Enterprise Prompt Engineering Best Practices: The 2026 Engineering Blueprint",
+    type: "blog",
+    summary: "A technical engineering blueprint for enterprise prompt engineering best practices: architecture patterns, performance benchmarks, cost ROI, and production best practices.",
+    keywords: [
+      "Enterprise Prompt Engineering Best Practices",
+      "Enterprise Prompt Engineering Best Practices guide",
+      "enterprise Enterprise Prompt Engineering Best Practices",
+      "custom software development",
+      "DevFlow technology",
+      "enterprise architecture"
+],
+    path: "/blog/enterprise-prompt-engineering-best-practices",
+    icon: "📝",
+  },
 ];
 
 /**
