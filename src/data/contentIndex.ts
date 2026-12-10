@@ -3672,6 +3672,22 @@ export const siteContent: ContentEntry[] = [
     path: "/blog/enterprise-prompt-engineering-best-practices",
     icon: "📝",
   },
+  {
+    id: "blog/enterprise-prompt-engineering-architecture-guide",
+    title: "Enterprise Prompt Engineering Architecture Guide: The 2026 Engineering Blueprint",
+    type: "blog",
+    summary: "A technical engineering blueprint for enterprise prompt engineering architecture guide: architecture patterns, performance benchmarks, cost ROI, and production best practices.",
+    keywords: [
+      "Enterprise Prompt Engineering Architecture Guide",
+      "Enterprise Prompt Engineering Architecture Guide guide",
+      "enterprise Enterprise Prompt Engineering Architecture Guide",
+      "custom software development",
+      "DevFlow technology",
+      "enterprise architecture"
+],
+    path: "/blog/enterprise-prompt-engineering-architecture-guide",
+    icon: "📝",
+  },
 ];
 
 /**
