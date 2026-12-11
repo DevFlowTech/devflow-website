@@ -3688,6 +3688,22 @@ export const siteContent: ContentEntry[] = [
     path: "/blog/enterprise-prompt-engineering-architecture-guide",
     icon: "📝",
   },
+  {
+    id: "blog/enterprise-prompt-engineering-implementation-steps",
+    title: "Enterprise Prompt Engineering Implementation Steps: Enterprise Architecture & Implementation Guide",
+    type: "blog",
+    summary: "A technical engineering blueprint for enterprise prompt engineering implementation steps: architecture patterns, performance benchmarks, cost ROI, and production best practices.",
+    keywords: [
+      "Enterprise Prompt Engineering Implementation Steps",
+      "Enterprise Prompt Engineering Implementation Steps guide",
+      "enterprise Enterprise Prompt Engineering Implementation Steps",
+      "custom software development",
+      "DevFlow technology",
+      "enterprise architecture"
+],
+    path: "/blog/enterprise-prompt-engineering-implementation-steps",
+    icon: "📝",
+  },
 ];
 
 /**
