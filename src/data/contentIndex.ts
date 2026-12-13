@@ -3720,6 +3720,22 @@ export const siteContent: ContentEntry[] = [
     path: "/blog/enterprise-prompt-engineering-comparison",
     icon: "📝",
   },
+  {
+    id: "blog/enterprise-prompt-engineering-cost-breakdown",
+    title: "Enterprise Prompt Engineering Cost Breakdown: Enterprise Architecture & Implementation Guide",
+    type: "blog",
+    summary: "A technical engineering blueprint for enterprise prompt engineering cost breakdown: architecture patterns, performance benchmarks, cost ROI, and production best practices.",
+    keywords: [
+      "Enterprise Prompt Engineering Cost Breakdown",
+      "Enterprise Prompt Engineering Cost Breakdown guide",
+      "enterprise Enterprise Prompt Engineering Cost Breakdown",
+      "custom software development",
+      "DevFlow technology",
+      "enterprise architecture"
+],
+    path: "/blog/enterprise-prompt-engineering-cost-breakdown",
+    icon: "📝",
+  },
 ];
 
 /**
