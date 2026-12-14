@@ -3736,6 +3736,22 @@ export const siteContent: ContentEntry[] = [
     path: "/blog/enterprise-prompt-engineering-cost-breakdown",
     icon: "📝",
   },
+  {
+    id: "blog/enterprise-prompt-engineering-how-to-build",
+    title: "Enterprise Prompt Engineering How To Build: Enterprise Architecture & Implementation Guide",
+    type: "blog",
+    summary: "A technical engineering blueprint for enterprise prompt engineering how to build: architecture patterns, performance benchmarks, cost ROI, and production best practices.",
+    keywords: [
+      "Enterprise Prompt Engineering How To Build",
+      "Enterprise Prompt Engineering How To Build guide",
+      "enterprise Enterprise Prompt Engineering How To Build",
+      "custom software development",
+      "DevFlow technology",
+      "enterprise architecture"
+],
+    path: "/blog/enterprise-prompt-engineering-how-to-build",
+    icon: "📝",
+  },
 ];
 
 /**
