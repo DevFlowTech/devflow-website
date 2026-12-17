@@ -3784,6 +3784,22 @@ export const siteContent: ContentEntry[] = [
     path: "/blog/local-llm-deployment-architecture-best-practices",
     icon: "📝",
   },
+  {
+    id: "blog/local-llm-deployment-architecture-architecture-guide",
+    title: "Local Llm Deployment Architecture Architecture Guide: The 2026 Engineering Blueprint",
+    type: "blog",
+    summary: "A technical engineering blueprint for local llm deployment architecture architecture guide: architecture patterns, performance benchmarks, cost ROI, and production best practices.",
+    keywords: [
+      "Local Llm Deployment Architecture Architecture Guide",
+      "Local Llm Deployment Architecture Architecture Guide guide",
+      "enterprise Local Llm Deployment Architecture Architecture Guide",
+      "custom software development",
+      "DevFlow technology",
+      "enterprise architecture"
+],
+    path: "/blog/local-llm-deployment-architecture-architecture-guide",
+    icon: "📝",
+  },
 ];
 
 /**
