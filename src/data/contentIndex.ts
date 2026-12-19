@@ -3816,6 +3816,22 @@ export const siteContent: ContentEntry[] = [
     path: "/blog/local-llm-deployment-architecture-implementation-steps",
     icon: "📝",
   },
+  {
+    id: "blog/ai-chatbots-vs-human-agents",
+    title: "Ai Chatbots Vs Human Agents: In-Depth Technical & Cost Comparison (2026)",
+    type: "blog",
+    summary: "A technical engineering blueprint for ai chatbots vs human agents: architecture patterns, performance benchmarks, cost ROI, and production best practices.",
+    keywords: [
+      "Ai Chatbots Vs Human Agents",
+      "Ai Chatbots Vs Human Agents guide",
+      "enterprise Ai Chatbots Vs Human Agents",
+      "custom software development",
+      "DevFlow technology",
+      "enterprise architecture"
+],
+    path: "/blog/ai-chatbots-vs-human-agents",
+    icon: "📝",
+  },
 ];
 
 /**
