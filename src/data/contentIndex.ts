@@ -3832,6 +3832,22 @@ export const siteContent: ContentEntry[] = [
     path: "/blog/ai-chatbots-vs-human-agents",
     icon: "📝",
   },
+  {
+    id: "blog/local-llm-deployment-architecture-comparison",
+    title: "Local Llm Deployment Architecture Comparison: Enterprise Architecture & Implementation Guide",
+    type: "blog",
+    summary: "A technical engineering blueprint for local llm deployment architecture comparison: architecture patterns, performance benchmarks, cost ROI, and production best practices.",
+    keywords: [
+      "Local Llm Deployment Architecture Comparison",
+      "Local Llm Deployment Architecture Comparison guide",
+      "enterprise Local Llm Deployment Architecture Comparison",
+      "custom software development",
+      "DevFlow technology",
+      "enterprise architecture"
+],
+    path: "/blog/local-llm-deployment-architecture-comparison",
+    icon: "📝",
+  },
 ];
 
 /**
