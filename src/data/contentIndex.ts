@@ -3848,6 +3848,22 @@ export const siteContent: ContentEntry[] = [
     path: "/blog/local-llm-deployment-architecture-comparison",
     icon: "📝",
   },
+  {
+    id: "blog/local-llm-deployment-architecture-cost-breakdown",
+    title: "Local Llm Deployment Architecture Cost Breakdown: Enterprise Architecture & Implementation Guide",
+    type: "blog",
+    summary: "A technical engineering blueprint for local llm deployment architecture cost breakdown: architecture patterns, performance benchmarks, cost ROI, and production best practices.",
+    keywords: [
+      "Local Llm Deployment Architecture Cost Breakdown",
+      "Local Llm Deployment Architecture Cost Breakdown guide",
+      "enterprise Local Llm Deployment Architecture Cost Breakdown",
+      "custom software development",
+      "DevFlow technology",
+      "enterprise architecture"
+],
+    path: "/blog/local-llm-deployment-architecture-cost-breakdown",
+    icon: "📝",
+  },
 ];
 
 /**
