@@ -3864,6 +3864,22 @@ export const siteContent: ContentEntry[] = [
     path: "/blog/local-llm-deployment-architecture-cost-breakdown",
     icon: "📝",
   },
+  {
+    id: "blog/local-llm-deployment-architecture-how-to-build",
+    title: "Local Llm Deployment Architecture How To Build: Enterprise Architecture & Implementation Guide",
+    type: "blog",
+    summary: "A technical engineering blueprint for local llm deployment architecture how to build: architecture patterns, performance benchmarks, cost ROI, and production best practices.",
+    keywords: [
+      "Local Llm Deployment Architecture How To Build",
+      "Local Llm Deployment Architecture How To Build guide",
+      "enterprise Local Llm Deployment Architecture How To Build",
+      "custom software development",
+      "DevFlow technology",
+      "enterprise architecture"
+],
+    path: "/blog/local-llm-deployment-architecture-how-to-build",
+    icon: "📝",
+  },
 ];
 
 /**
