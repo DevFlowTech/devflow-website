@@ -3896,6 +3896,22 @@ export const siteContent: ContentEntry[] = [
     path: "/blog/local-llm-deployment-architecture-enterprise-guide-2026",
     icon: "📝",
   },
+  {
+    id: "blog/custom-erp-vs-sap-oracle-best-practices",
+    title: "Custom Erp Vs Sap Oracle Best Practices: In-Depth Technical & Cost Comparison (2026)",
+    type: "blog",
+    summary: "A technical engineering blueprint for custom erp vs sap oracle best practices: architecture patterns, performance benchmarks, cost ROI, and production best practices.",
+    keywords: [
+      "Custom Erp Vs Sap Oracle Best Practices",
+      "Custom Erp Vs Sap Oracle Best Practices guide",
+      "enterprise Custom Erp Vs Sap Oracle Best Practices",
+      "custom software development",
+      "DevFlow technology",
+      "enterprise architecture"
+],
+    path: "/blog/custom-erp-vs-sap-oracle-best-practices",
+    icon: "📝",
+  },
 ];
 
 /**
