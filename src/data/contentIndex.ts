@@ -3912,6 +3912,22 @@ export const siteContent: ContentEntry[] = [
     path: "/blog/custom-erp-vs-sap-oracle-best-practices",
     icon: "📝",
   },
+  {
+    id: "blog/postgres-query-performance-tuning",
+    title: "Postgres Query Performance Tuning: Enterprise Architecture & Implementation Guide",
+    type: "blog",
+    summary: "A technical engineering blueprint for postgres query performance tuning: architecture patterns, performance benchmarks, cost ROI, and production best practices.",
+    keywords: [
+      "Postgres Query Performance Tuning",
+      "Postgres Query Performance Tuning guide",
+      "enterprise Postgres Query Performance Tuning",
+      "custom software development",
+      "DevFlow technology",
+      "enterprise architecture"
+],
+    path: "/blog/postgres-query-performance-tuning",
+    icon: "📝",
+  },
 ];
 
 /**
