@@ -3928,6 +3928,22 @@ export const siteContent: ContentEntry[] = [
     path: "/blog/postgres-query-performance-tuning",
     icon: "📝",
   },
+  {
+    id: "blog/custom-crm-software-development-company-in-india",
+    title: "Custom Crm Software Development Company In India: Enterprise Architecture & Implementation Guide",
+    type: "blog",
+    summary: "A technical engineering blueprint for custom crm software development company in india: architecture patterns, performance benchmarks, cost ROI, and production best practices.",
+    keywords: [
+      "Custom Crm Software Development Company In India",
+      "Custom Crm Software Development Company In India guide",
+      "enterprise Custom Crm Software Development Company In India",
+      "custom software development",
+      "DevFlow technology",
+      "enterprise architecture"
+],
+    path: "/blog/custom-crm-software-development-company-in-india",
+    icon: "📝",
+  },
 ];
 
 /**
