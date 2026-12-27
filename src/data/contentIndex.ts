@@ -3944,6 +3944,22 @@ export const siteContent: ContentEntry[] = [
     path: "/blog/custom-crm-software-development-company-in-india",
     icon: "📝",
   },
+  {
+    id: "blog/custom-erp-vs-sap-oracle-architecture-guide",
+    title: "Custom Erp Vs Sap Oracle Architecture Guide: In-Depth Technical & Cost Comparison (2026)",
+    type: "blog",
+    summary: "A technical engineering blueprint for custom erp vs sap oracle architecture guide: architecture patterns, performance benchmarks, cost ROI, and production best practices.",
+    keywords: [
+      "Custom Erp Vs Sap Oracle Architecture Guide",
+      "Custom Erp Vs Sap Oracle Architecture Guide guide",
+      "enterprise Custom Erp Vs Sap Oracle Architecture Guide",
+      "custom software development",
+      "DevFlow technology",
+      "enterprise architecture"
+],
+    path: "/blog/custom-erp-vs-sap-oracle-architecture-guide",
+    icon: "📝",
+  },
 ];
 
 /**
