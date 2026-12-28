@@ -3960,6 +3960,22 @@ export const siteContent: ContentEntry[] = [
     path: "/blog/custom-erp-vs-sap-oracle-architecture-guide",
     icon: "📝",
   },
+  {
+    id: "blog/custom-erp-vs-sap-oracle-implementation-steps",
+    title: "Custom Erp Vs Sap Oracle Implementation Steps: In-Depth Technical & Cost Comparison (2026)",
+    type: "blog",
+    summary: "A technical engineering blueprint for custom erp vs sap oracle implementation steps: architecture patterns, performance benchmarks, cost ROI, and production best practices.",
+    keywords: [
+      "Custom Erp Vs Sap Oracle Implementation Steps",
+      "Custom Erp Vs Sap Oracle Implementation Steps guide",
+      "enterprise Custom Erp Vs Sap Oracle Implementation Steps",
+      "custom software development",
+      "DevFlow technology",
+      "enterprise architecture"
+],
+    path: "/blog/custom-erp-vs-sap-oracle-implementation-steps",
+    icon: "📝",
+  },
 ];
 
 /**
