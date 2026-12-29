@@ -3976,6 +3976,22 @@ export const siteContent: ContentEntry[] = [
     path: "/blog/custom-erp-vs-sap-oracle-implementation-steps",
     icon: "📝",
   },
+  {
+    id: "blog/custom-erp-vs-sap-oracle-comparison",
+    title: "Custom Erp Vs Sap Oracle Comparison: In-Depth Technical & Cost Comparison (2026)",
+    type: "blog",
+    summary: "A technical engineering blueprint for custom erp vs sap oracle comparison: architecture patterns, performance benchmarks, cost ROI, and production best practices.",
+    keywords: [
+      "Custom Erp Vs Sap Oracle Comparison",
+      "Custom Erp Vs Sap Oracle Comparison guide",
+      "enterprise Custom Erp Vs Sap Oracle Comparison",
+      "custom software development",
+      "DevFlow technology",
+      "enterprise architecture"
+],
+    path: "/blog/custom-erp-vs-sap-oracle-comparison",
+    icon: "📝",
+  },
 ];
 
 /**
