@@ -3992,6 +3992,22 @@ export const siteContent: ContentEntry[] = [
     path: "/blog/custom-erp-vs-sap-oracle-comparison",
     icon: "📝",
   },
+  {
+    id: "blog/is-node-js-good-for-microservices",
+    title: "Is Node Js Good For Microservices: Enterprise Architecture & Implementation Guide",
+    type: "blog",
+    summary: "A technical engineering blueprint for is node js good for microservices: architecture patterns, performance benchmarks, cost ROI, and production best practices.",
+    keywords: [
+      "Is Node Js Good For Microservices",
+      "Is Node Js Good For Microservices guide",
+      "enterprise Is Node Js Good For Microservices",
+      "custom software development",
+      "DevFlow technology",
+      "enterprise architecture"
+],
+    path: "/blog/is-node-js-good-for-microservices",
+    icon: "📝",
+  },
 ];
 
 /**
