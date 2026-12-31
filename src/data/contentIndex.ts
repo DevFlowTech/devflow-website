@@ -4008,6 +4008,22 @@ export const siteContent: ContentEntry[] = [
     path: "/blog/is-node-js-good-for-microservices",
     icon: "📝",
   },
+  {
+    id: "blog/custom-erp-vs-sap-oracle-cost-breakdown",
+    title: "Custom Erp Vs Sap Oracle Cost Breakdown: In-Depth Technical & Cost Comparison (2026)",
+    type: "blog",
+    summary: "A technical engineering blueprint for custom erp vs sap oracle cost breakdown: architecture patterns, performance benchmarks, cost ROI, and production best practices.",
+    keywords: [
+      "Custom Erp Vs Sap Oracle Cost Breakdown",
+      "Custom Erp Vs Sap Oracle Cost Breakdown guide",
+      "enterprise Custom Erp Vs Sap Oracle Cost Breakdown",
+      "custom software development",
+      "DevFlow technology",
+      "enterprise architecture"
+],
+    path: "/blog/custom-erp-vs-sap-oracle-cost-breakdown",
+    icon: "📝",
+  },
 ];
 
 /**
