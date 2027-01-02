@@ -4040,6 +4040,22 @@ export const siteContent: ContentEntry[] = [
     path: "/blog/custom-erp-vs-sap-oracle-how-to-build",
     icon: "📝",
   },
+  {
+    id: "blog/custom-erp-vs-sap-oracle-enterprise-guide-2026",
+    title: "Custom Erp Vs Sap Oracle Enterprise Guide 2026: In-Depth Technical & Cost Comparison (2026)",
+    type: "blog",
+    summary: "A technical engineering blueprint for custom erp vs sap oracle enterprise guide 2026: architecture patterns, performance benchmarks, cost ROI, and production best practices.",
+    keywords: [
+      "Custom Erp Vs Sap Oracle Enterprise Guide 2026",
+      "Custom Erp Vs Sap Oracle Enterprise Guide 2026 guide",
+      "enterprise Custom Erp Vs Sap Oracle Enterprise Guide 2026",
+      "custom software development",
+      "DevFlow technology",
+      "enterprise architecture"
+],
+    path: "/blog/custom-erp-vs-sap-oracle-enterprise-guide-2026",
+    icon: "📝",
+  },
 ];
 
 /**
